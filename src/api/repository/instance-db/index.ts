@@ -1,7 +1,7 @@
 import { Logger } from '@config/logger.config';
 import { PrismaClient } from '@prisma/client';
 
-import { createPrismaAdapter } from '../prisma-adapter';
+import { createPrismaAdapter, PRISMA_TRANSACTION_OPTIONS } from '../prisma-adapter';
 import {
   buildEncryptionKey,
   InstanceDatabaseService,
@@ -42,7 +42,11 @@ export function createInstanceDatabases(control: PrismaClient): InstanceDatabase
     control: control as any,
     neon,
     encryptionKey: buildEncryptionKey(cfg.secret ?? 'unset'),
-    createClient: (url: string) => new PrismaClient({ adapter: createPrismaAdapter('postgresql', url) }) as any,
+    createClient: (url: string) =>
+      new PrismaClient({
+        adapter: createPrismaAdapter('postgresql', url),
+        transactionOptions: PRISMA_TRANSACTION_OPTIONS,
+      }) as any,
     migrate: prismaMigrateDeploy(),
     logger: {
       info: (m) => logger.info(m),
