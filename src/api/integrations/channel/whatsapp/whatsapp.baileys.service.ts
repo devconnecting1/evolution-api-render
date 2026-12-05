@@ -122,6 +122,7 @@ import makeWASocket, {
   isJidBroadcast,
   isJidGroup,
   isJidNewsletter,
+  isJidStatusBroadcast,
   isPnUser,
   jidNormalizedUser,
   makeCacheableSignalKeyStore,
@@ -734,7 +735,9 @@ export class BaileysStartupService extends ChannelStartupService {
         }
 
         const isGroupJid = this.localSettings.groupsIgnore && isJidGroup(jid);
-        const isBroadcast = !this.localSettings.readStatus && isJidBroadcast(jid);
+        // Status (stories) nao sao ignorados no Baileys: ignorar responde com recusa (nack) e o WhatsApp derruba a
+        // conexao, prendendo as mensagens dos clientes na fila. Eles sao aceitos e descartados no messages.upsert.
+        const isBroadcast = !this.localSettings.readStatus && isJidBroadcast(jid) && !isJidStatusBroadcast(jid);
         const isNewsletter = isJidNewsletter(jid);
 
         return isGroupJid || isBroadcast || isNewsletter;
@@ -1297,6 +1300,11 @@ export class BaileysStartupService extends ChannelStartupService {
           }
 
           if ((type !== 'notify' && type !== 'append') || protocolMessage || isEditWrapper || !received?.message) {
+            continue;
+          }
+
+          // Sem "ler status", o status e aceito pelo Baileys e descartado aqui: nao grava, nao marca como visto
+          if (!this.localSettings.readStatus && isJidStatusBroadcast(received.key.remoteJid ?? '')) {
             continue;
           }
 

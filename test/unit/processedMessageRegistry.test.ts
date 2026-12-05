@@ -3,7 +3,8 @@ import '../helpers/setup';
 import assert from 'node:assert/strict';
 import { afterEach, describe, mock, test } from 'node:test';
 
-import { claimMessageOnce } from '@utils/processedMessageRegistry';
+import { CacheService } from '@api/services/cache.service';
+import { CACHE_CALL_TIMEOUT_MS, claimMessageOnce } from '@utils/processedMessageRegistry';
 
 let counter = 0;
 const uniqueId = (prefix = 'MSG') => `${prefix}-${process.pid}-${++counter}`;
@@ -48,5 +49,26 @@ describe('processedMessageRegistry.claimMessageOnce (#2737)', () => {
 
     clock.mock.mockImplementation(() => start + 24 * 60 * 60 * 1000 + 1);
     assert.equal(await claimMessageOnce('inst-a', id), true);
+  });
+
+  test('a Redis that never answers does not block the chatbot fan-out', async () => {
+    mock.method(CacheService.prototype, 'get', () => new Promise(() => undefined));
+    mock.method(CacheService.prototype, 'set', () => new Promise(() => undefined));
+    const id = uniqueId();
+
+    const started = Date.now();
+    assert.equal(await claimMessageOnce('inst-a', id), true);
+    const elapsed = Date.now() - started;
+    assert.ok(elapsed < CACHE_CALL_TIMEOUT_MS + 1000, `took ${elapsed} ms`);
+
+    // the in-memory registry still blocks the redelivery
+    assert.equal(await claimMessageOnce('inst-a', id), false);
+  });
+
+  test('a cache error still lets the message through', async () => {
+    mock.method(CacheService.prototype, 'get', async () => {
+      throw new Error('redis down');
+    });
+    assert.equal(await claimMessageOnce('inst-a', uniqueId()), true);
   });
 });
