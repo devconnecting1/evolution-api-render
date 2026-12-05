@@ -3,7 +3,7 @@ import { Logger } from '@config/logger.config';
 import { PrismaClient } from '@prisma/client';
 
 import { dbActivity } from './db-activity';
-import { createPrismaAdapter } from './prisma-adapter';
+import { createPrismaAdapter, PRISMA_TRANSACTION_OPTIONS } from './prisma-adapter';
 
 export class Query<T> {
   where?: T;
@@ -29,6 +29,7 @@ export class PrismaRepository extends PrismaClient {
     super({
       adapter: createPrismaAdapter(configService.get<Database>('DATABASE').PROVIDER, resolveDatabaseUrl(configService)),
       log: [{ emit: 'event', level: 'query' }],
+      transactionOptions: PRISMA_TRANSACTION_OPTIONS,
     });
     (this as unknown as { $on(event: 'query', cb: (e: { query: string }) => void): void }).$on('query', (e) =>
       dbActivity.record(e.query),

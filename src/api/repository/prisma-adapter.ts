@@ -10,6 +10,13 @@ type MariaDbConnection = ConstructorParameters<typeof PrismaMariaDb>[0];
 export type PrismaConnection = PgConnection | MariaDbConnection;
 
 /**
+ * Prazos das transacoes do Prisma (o padrao e 2 s para abrir e 5 s para concluir).
+ * O Neon gratuito desliga o banco quando fica parado e leva alguns segundos para religar; com a
+ * CPU pequena do Render Free, a gravacao das chaves do WhatsApp passava dos 5 s e travava a API.
+ */
+export const PRISMA_TRANSACTION_OPTIONS = { maxWait: 15_000, timeout: 20_000 } as const;
+
+/**
  * No Prisma 7 o cliente usa driver adapters. O MySQL usa o adapter do mariadb (ele reescreve
  * `mysql://` para `mariadb://`); os demais provedores usam o pg.
  */
