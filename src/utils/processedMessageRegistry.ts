@@ -18,6 +18,21 @@ const logger = new Logger('ProcessedMessageRegistry');
 
 const TTL_SECONDS = 24 * 60 * 60;
 const MAX_MEMORY_ENTRIES = 10000;
+/**
+ * Prazo de cada chamada ao cache. Se o Redis cair, o cliente segura os comandos na fila ate reconectar; sem
+ * prazo o emit do chatbot ficava parado para sempre e a IA so voltava a responder depois de reiniciar a API.
+ */
+export const CACHE_CALL_TIMEOUT_MS = 2000;
+const TIMED_OUT = Symbol('timed-out');
+
+const withTimeout = <T>(promise: Promise<T>, ms: number): Promise<T | typeof TIMED_OUT> => {
+  let timer: NodeJS.Timeout;
+  const timeout = new Promise<typeof TIMED_OUT>((resolve) => {
+    timer = setTimeout(() => resolve(TIMED_OUT), ms);
+  });
+  promise.catch(() => undefined);
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+};
 
 const cache = new CacheService(new CacheEngine(configService, 'processed_message_ids').getEngine());
 const memory = new Map<string, number>();
@@ -50,8 +65,14 @@ export const claimMessageOnce = async (instanceId: string, keyId: string): Promi
   pruneMemory();
 
   try {
-    if (await cache.get(key)) return false;
-    await cache.set(key, true, TTL_SECONDS);
+    const seen = await withTimeout(Promise.resolve(cache.get(key)), CACHE_CALL_TIMEOUT_MS);
+    if (seen === TIMED_OUT) {
+      // Redis travado: a memoria do processo ja registrou o id; segue sem esperar o cache
+      logger.warn('cache did not answer in time; using the in-memory registry only');
+      return true;
+    }
+    if (seen) return false;
+    void withTimeout(Promise.resolve(cache.set(key, true, TTL_SECONDS)), CACHE_CALL_TIMEOUT_MS);
   } catch (error) {
     logger.error(`Error registering processed message id: ${error?.message}`);
   }
