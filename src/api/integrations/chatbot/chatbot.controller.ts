@@ -13,6 +13,7 @@ import { WAMonitoringService } from '@api/services/monitor.service';
 import { Logger } from '@config/logger.config';
 import { IntegrationSession } from '@prisma/client';
 import { findBotByTrigger } from '@utils/findBotByTrigger';
+import { isStaleMessage } from '@utils/messageFreshness';
 import { claimMessageOnce } from '@utils/processedMessageRegistry';
 
 import { mergeReplyMeta, ReplyMeta, ReplyTicket, runWithReplyTicket } from './reply-ticket';
@@ -92,6 +93,12 @@ export class ChatbotController {
     const keyId = msg?.key?.id;
     if (keyId && !(await claimMessageOnce(instance?.instanceId, keyId))) {
       this.logger.verbose(`Message ${keyId} already handed to the chatbots: redelivery ignored`);
+      return;
+    }
+
+    // Fila atrasada do WhatsApp entregue de uma vez: a mensagem fica gravada, mas a IA nao responde sozinha
+    if (!msg?.key?.fromMe && isStaleMessage(msg?.messageTimestamp)) {
+      this.logger.warn(`Message ${keyId} is older than the chatbot limit: not answered by the AI`);
       return;
     }
 
