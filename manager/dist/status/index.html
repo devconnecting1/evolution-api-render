@@ -23,7 +23,8 @@
     <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2?v=1" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/geist.css?v=3" />
     <link rel="stylesheet" href="/assets/tokens.css?v=3" />
-    <link rel="stylesheet" href="/status/status.css?v=9" />
+    <link rel="stylesheet" href="/status/status.css?v=10" />
+    <link rel="stylesheet" href="/assets/site-footer.css?v=1" />
     <script src="/status/theme.js?v=1"></script>
   </head>
   <body class="st-page">
@@ -137,6 +138,7 @@
           <div class="st-incident-list" id="st-incidents" aria-live="polite">
             <p class="st-empty">Carregando incidentes…</p>
           </div>
+          <p class="st-inc-note">Horários dos incidentes no fuso do seu navegador.</p>
         </section>
 
         <section class="st-about" id="como-medimos" aria-labelledby="st-about-title">
@@ -200,33 +202,39 @@
       </div>
     </main>
 
-    <footer class="st-foot">
-      <div class="st-wrap st-foot-in">
-        <div class="st-foot-brand">
-          <a class="st-brand" href="/" aria-label="WhatsAI, página inicial">WhatsAI</a>
-          <p>Status público da operação. Registro a cada cinco minutos, com 90 dias de histórico.</p>
+    <footer class="doc-footer">
+      <div class="foot-in">
+        <div class="foot-brand">
+          <a class="brand" href="/" aria-label="WhatsAI, página inicial">WhatsAI</a>
         </div>
-        <nav class="st-foot-col" aria-label="Produto">
-          <p>Produto</p>
-          <a href="/">Site</a>
-          <a href="/">Documentação</a>
-          <a href="/novidades">Novidades</a>
-          <a href="https://evolution-api-x93o.onrender.com/status">API de status</a>
+        <nav class="foot-col" aria-labelledby="foot-produto">
+          <p class="foot-h" id="foot-produto">Produto</p>
+          <ul>
+            <li><a href="/docs/planos-limites">Planos</a></li>
+            <li><a href="/novidades">Novidades</a></li>
+            <li><a href="/status">Status</a></li>
+          </ul>
         </nav>
-        <nav class="st-foot-col" aria-label="Recursos">
-          <p>Recursos</p>
-          <a href="/seguranca">Segurança</a>
-          <a href="/privacidade">Privacidade</a>
-          <a href="/termos">Termos</a>
-          <a href="/acesso">Área do cliente</a>
+        <nav class="foot-col" aria-labelledby="foot-recursos">
+          <p class="foot-h" id="foot-recursos">Recursos</p>
+          <ul>
+            <li><a href="/seguranca">Segurança e privacidade</a></li>
+            <li><a href="/privacidade">Política de privacidade</a></li>
+            <li><a href="/termos">Termos de uso</a></li>
+            <li><a href="/acesso">Área do cliente</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-col" aria-labelledby="foot-projeto">
+          <p class="foot-h" id="foot-projeto">Atalhos</p>
+          <ul>
+            <li><a href="/marca">Marca</a></li>
+            <li><a href="/manager/login">Painel</a></li>
+            <li><a href="/.well-known/security.txt">security.txt</a></li>
+          </ul>
         </nav>
       </div>
-      <div class="st-wrap st-foot-legal">
-        <p>© 2026 WhatsAI. Todos os direitos reservados.</p>
-        <p>Barras diárias em UTC; horários dos incidentes no fuso do navegador.</p>
-      </div>
-      <div class="st-foot-wordmark-wrap">
-        <a class="st-foot-wordmark" href="/" aria-label="WhatsAI, página inicial">WhatsAI</a>
+      <div class="foot-license">
+        <p>© 2026 WhatsAI.</p>
       </div>
     </footer>
 

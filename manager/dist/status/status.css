@@ -722,101 +722,10 @@ body.st-page {
   text-underline-offset: 3px;
 }
 
-.st-foot {
-  border-top: 1px solid var(--c-border);
-  padding-block: 36px 28px;
-}
-
-.st-foot-in {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
-  gap: 36px;
-}
-
-.st-foot-brand p {
-  max-width: 34ch;
-  margin: 10px 0 0;
+.st-inc-note {
+  margin: 12px 0 0;
   color: var(--c-text-3);
   font-size: 12px;
-  line-height: 1.5;
-}
-
-.st-foot-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-}
-
-.st-foot-col p {
-  margin: 0 0 3px;
-  color: var(--c-text-2);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.st-foot-col a {
-  color: var(--c-text-2);
-  font-size: 12px;
-  text-decoration: none;
-}
-
-.st-foot-col a:hover {
-  color: var(--c-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.st-foot-legal {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 32px;
-  padding-top: 16px;
-  border-top: 1px solid var(--c-border);
-  color: var(--c-text-3);
-  font-size: 11px;
-}
-
-.st-foot-legal p {
-  margin: 0;
-}
-
-.st-foot-wordmark-wrap {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding-inline: 20px;
-}
-
-@media (min-width: 1200px) {
-  .st-foot-wordmark-wrap {
-    padding-inline: 70px;
-  }
-}
-
-.st-foot-wordmark {
-  display: block;
-  width: 100%;
-  margin-top: clamp(20px, 3vw, 40px);
-  padding-bottom: clamp(12px, 1.6vw, 20px);
-  color: var(--c-text);
-  font-family: var(--font-sans);
-  font-size: clamp(70px, 21vw, 300px);
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  line-height: 0.74;
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  transition: color 0.15s ease;
-}
-
-.st-foot-wordmark:hover {
-  color: var(--c-text-2);
 }
 
 noscript {
@@ -882,14 +791,6 @@ noscript {
   .st-incident-duration {
     grid-column: 2;
   }
-
-  .st-foot-in {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .st-foot-brand {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 520px) {
@@ -908,11 +809,6 @@ noscript {
   .st-section-head h2,
   .st-about-title {
     font-size: 24px;
-  }
-
-  .st-foot-legal {
-    flex-direction: column;
-    gap: 6px;
   }
 
   .st-nav a:nth-child(3) {
