@@ -2,11 +2,11 @@
 
 | | Essencial | Profissional | Premium (API oficial) |
 |---|---:|---:|---:|
-| Mensalidade | R$ 437 | R$ 767 | R$ 1.427 |
+| Mensalidade | R$ 497 | R$ 797 | R$ 1.197 |
 | Implantação, cobrada uma vez | R$ 1.800 | R$ 3.500 | a partir de R$ 6.400 |
 | Respostas da IA por mês | 2.000 | 5.000 | 10.000 |
 | Números incluídos | 1 | 1 | 1 |
-| Número adicional (mesmos recursos e franquia) | R$ 287/mês + R$ 590 | R$ 497/mês + R$ 1.080 | R$ 927/mês + a partir de R$ 1.800 + Meta |
+| Número adicional (mesmos recursos e franquia) | R$ 327/mês + R$ 590 | R$ 517/mês + R$ 1.080 | R$ 777/mês + a partir de R$ 1.800 + Meta |
 | Ajustes nas instruções por mês | 2 | 4 | 8 |
 | Áudio, foto e PDF | Sim | Sim | Sim |
 
@@ -48,4 +48,4 @@
 - **Cloud API** não elimina bloqueio por política; a Meta pode limitar por qualidade.
 - Não prometer parecer jurídico, resultado, 100% de acerto ou "a IA nunca erra preço".
 
-> Valores de 10/11/2026 (propostas anteriores mantêm seus preços durante a validade). Confirme o rate card da Meta e o preço da OpenAI antes de fechar.
+> Valores de 22/12/2026 (propostas anteriores mantêm seus preços durante a validade). Confirme o rate card da Meta e o preço da OpenAI antes de fechar.

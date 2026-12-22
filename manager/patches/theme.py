@@ -46,8 +46,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DIST = os.path.join(ROOT, 'manager', 'dist')
 BUNDLE = os.path.join(DIST, 'assets', 'index-b29a5d7a.js')
 INDEX = os.path.join(DIST, 'index.html')
-# Só a página inicial: /advocacia e /instagram viraram redirecionamentos para / (vercel.json)
-LANDINGS = [os.path.join(DIST, 'landing', n) for n in ('index.html',)]
+# A landing saiu: a página inicial é docs/index.html, que tem o tema próprio de docs.css
+LANDINGS = []
 CSS = [os.path.join(DIST, 'assets', 'theme.css'), os.path.join(DIST, 'assets', 'landing-theme.css')]
 REQUIRED = ('/*whatsai-patch:usage-limits:component*/', '/*whatsai-patch:twenty-layout:header*/',
             '/*whatsai-patch:home-redesign:instances*/', '/*whatsai-patch:leads:component*/',

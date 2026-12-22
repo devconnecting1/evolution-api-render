@@ -163,6 +163,80 @@
     }
   }
 
+  /* --------------------------------------------------------------------------------------------- páginas */
+  /* A documentação (html[data-paged]) é um arquivo só que mostra uma seção por endereço: "/" é a abertura e
+     "/docs/<id>" é a seção <id>. Links antigos com "#" (por exemplo "/#planos") abrem a seção que tem o id. */
+  var paged = root.hasAttribute('data-paged');
+  if (paged) root.classList.add('paged');
+  var baseTitle = document.title;
+
+  function currentView() {
+    var target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (target) {
+      var holder = target.closest('[data-section]');
+      if (holder) return holder.id;
+      if (target.closest('.hero')) return '';
+    }
+    var match = window.location.pathname.match(/^\/docs\/([a-z-]+)\/?$/);
+    var section = match ? document.getElementById(match[1]) : null;
+    return section && section.hasAttribute('data-section') ? section.id : '';
+  }
+
+  function buildToc(section) {
+    var toc = document.querySelector('[data-toc]');
+    var list = toc ? toc.querySelector('ul') : null;
+    if (!list) return;
+    var subs = section ? section.querySelectorAll('h3[id]') : [];
+    list.textContent = '';
+    for (var i = 0; i < subs.length; i++) {
+      var item = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = '#' + subs[i].id;
+      link.textContent = subs[i].textContent.trim();
+      item.appendChild(link);
+      list.appendChild(item);
+    }
+    toc.hidden = !subs.length;
+  }
+
+  function showView() {
+    var view = currentView();
+    var sections = document.querySelectorAll('[data-section]');
+    var active = null;
+    for (var i = 0; i < sections.length; i++) {
+      sections[i].hidden = sections[i].id !== view;
+      if (sections[i].id === view) active = sections[i];
+    }
+    var hero = document.querySelector('.hero');
+    if (hero) hero.hidden = !!view;
+    var links = document.querySelectorAll('[data-nav-link]');
+    for (var j = 0; j < links.length; j++) {
+      if (links[j].getAttribute('data-view') === view) links[j].setAttribute('aria-current', 'true');
+      else links[j].removeAttribute('aria-current');
+    }
+    buildToc(active);
+    var path = view ? '/docs/' + view : '/';
+    document.title = active ? active.getAttribute('data-title') + ' · WhatsAI' : baseTitle;
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = 'https://whatsaibr.vercel.app' + path;
+    if (window.location.hash && window.location.pathname !== path) {
+      window.history.replaceState(null, '', path + window.location.hash);
+    }
+    root.classList.add('paged-ready');
+  }
+
+  function goToHash() {
+    showView();
+    var target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (target) target.scrollIntoView({ block: 'start' });
+  }
+
+  function initPages() {
+    if (!paged) return;
+    goToHash();
+    window.addEventListener('hashchange', goToHash);
+  }
+
   /* ---------------------------------------------------------------------------------------------- drawer */
   function initDrawer() {
     var toggle = document.querySelector('[data-drawer-toggle]');
@@ -479,7 +553,7 @@
           setGroupExpanded(group, group.getAttribute('data-user-collapsed') !== 'true');
         }
         for (var i = 0; i < links.length; i++) {
-          var id = (links[i].getAttribute('href') || '').replace('#', '');
+          var id = links[i].getAttribute('data-view') || (links[i].getAttribute('href') || '').replace('#', '');
           var titles = (titlesBySection[id] || []).join(' ');
           var visible = !tokens.length || matchesAll(titles + ' ' + fold(links[i].textContent || ''), tokens);
           links[i].parentElement.hidden = !visible;
@@ -653,7 +727,7 @@
   function initScrollSpy() {
     var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
     var links = Array.prototype.slice.call(document.querySelectorAll('[data-nav-link], [data-toc-link]'));
-    if (!sections.length || !links.length) return;
+    if (paged || !sections.length || !links.length) return;
 
     var current = '';
     var frame = null;
@@ -784,6 +858,7 @@
   }
 
   function init() {
+    initPages();
     initTheme();
     initDrawer();
     initSideGroups();

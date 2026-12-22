@@ -57,7 +57,7 @@
     },
     {
       "src": "^/$",
-      "dest": "/landing/index.html"
+      "dest": "/docs/index.html"
     },
     {
       "src": "^/advocacia/?$",
@@ -106,6 +106,13 @@
     },
     {
       "src": "^/docs/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "^/docs/(visao-geral|primeiros-passos|conexao|atendente-ia|leads|agenda|processos|equipe-seguranca|planos-limites|perguntas-frequentes)/?$",
       "dest": "/docs/index.html"
     },
     {

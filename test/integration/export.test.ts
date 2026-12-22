@@ -240,7 +240,7 @@ describe('export and billing (integration)', { skip: SKIP_INTEGRATION }, () => {
     assert.equal(body.instance, a.name);
     assert.equal(body.source, 'manual');
     // priceCents: the plan's monthly price (landing page), the default amount of the Pix code
-    assert.deepEqual(body.plan, { name: 'Essencial', monthlyResponses: 2000, configured: true, priceCents: 43700 });
+    assert.deepEqual(body.plan, { name: 'Essencial', monthlyResponses: 2000, configured: true, priceCents: 49700 });
     assert.equal(body.nextDueDate, null);
     assert.equal(body.openPeriod, null);
     assert.equal(body.paymentMethod, null);

@@ -103,12 +103,12 @@ alterar todos** (o teste de unidade não cobre isso; é conferência manual).
 
 | Plano | Mensalidade | Respostas de IA por mês | Implantação |
 |---|---|---|---|
-| Essencial | R$ 437 | 2.000 | R$ 1.800 |
-| Profissional | R$ 767 | 5.000 | R$ 3.500 |
-| Premium (API oficial) | R$ 1.427 | 10.000 | a partir de R$ 6.400 |
+| Essencial | R$ 497 | 2.000 | R$ 1.800 |
+| Profissional | R$ 797 | 5.000 | R$ 3.500 |
+| Premium (API oficial) | R$ 1.197 | 10.000 | a partir de R$ 6.400 |
 
 - Excedente: **R$ 49 por bloco de 1.000 respostas**.
-- Número adicional: **R$ 287 / R$ 497 / R$ 927 por mês**, com implantação de **R$ 590 / R$ 1.080 / a partir de
+- Número adicional: **R$ 327 / R$ 517 / R$ 777 por mês**, com implantação de **R$ 590 / R$ 1.080 / a partir de
   R$ 1.800**. Piloto: **R$ 690**. O Premium usa a Cloud API oficial e exige aprovação da Meta.
 - O código guarda apenas os presets (`Essencial`/`Profissional`/`Premium`) e o preço do bloco em
   `src/utils/usageLimits.ts`. **Não há cobrança automática** (Stripe/Mercado Pago): o valor é estimado no resumo.
@@ -550,9 +550,11 @@ HTML de `manager/dist`, atualize o hash SHA-256 em `manager/dist/vercel.json` (o
 
 ## 10. Site
 
-- O site é estático em `manager/dist/landing/` e é servido em `/` pela Vercel. Páginas: `/`, `/seguranca`,
-  `/privacidade`, `/termos`, além de `/acesso` (portal), `/status` (status público) e os arquivos para agentes
-  (`llms.txt`, `agents/whatsai.md`, `ard.json`, `security.txt`). `/observability` redireciona (308) para `/status`.
+- A página inicial (`/`) é a própria documentação, `manager/dist/docs/index.html`; `/docs` redireciona (308) para
+  `/`. A landing antiga foi removida. As demais páginas ficam em `manager/dist/landing/` (`/seguranca`,
+  `/privacidade`, `/termos`, `/novidades`, `/marca`), além de `/acesso` (portal), `/status` (status público) e os
+  arquivos para agentes (`llms.txt`, `agents/whatsai.md`, `ard.json`, `security.txt`). `/observability` redireciona
+  (308) para `/status`.
 - Os valores-núcleo do site precisam ser iguais aos de `llms.txt`, `agents/whatsai.md`, `readmes/RESUMO.md`,
   `readmes/README-COMERCIAL.md` e à seção 6 do manual.
 - **Segurança:** em `/seguranca` só entra o que está implementado e pode ser conferido. Nunca exiba selos que o

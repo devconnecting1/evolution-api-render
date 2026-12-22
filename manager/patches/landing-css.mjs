@@ -25,7 +25,7 @@ import { transformSync } from 'esbuild';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const SOURCES = ['geist.css', 'tokens.css', 'site-shell.css', 'landing.css', 'landing-theme.css', 'landing-plus.css', 'landing-cursor.css'];
-const PAGES = ['landing/index.html', 'landing/novidades.html', 'landing/marca.html'];
+const PAGES = ['landing/novidades.html', 'landing/marca.html'];
 const BUNDLE = 'assets/landing.bundle.css';
 const LINK_RE = /<link rel="stylesheet" href="\/assets\/landing\.bundle\.css\?v=[0-9a-f]+" \/>/;
 const SOURCE_LINK_RE = /^[ \t]*<link rel="stylesheet" href="\/assets\/(?:geist|landing|landing-theme|landing-plus|security)\.css\?v=\d+" \/>\n/gm;
