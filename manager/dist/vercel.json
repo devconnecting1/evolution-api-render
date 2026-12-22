@@ -112,6 +112,10 @@
       }
     },
     {
+      "src": "^/docs/(visao-geral|primeiros-passos|conexao|atendente-ia|leads|agenda|processos|equipe-seguranca|planos-limites|perguntas-frequentes)/?$",
+      "dest": "/docs/index.html"
+    },
+    {
       "src": "^/docs/(.+)$",
       "dest": "/docs/$1"
     },

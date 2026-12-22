@@ -7,7 +7,7 @@
   sem copiar marca, textos, CSS ou assets. Conteúdo baseado em README-WHATSAI.md e README.md.
   Regras: nenhum script ou estilo inline (a CSP de vercel.json não abre exceção); nenhum emoji; exemplos fictícios.
 -->
-<html lang="pt-BR">
+<html lang="pt-BR" data-paged>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -48,9 +48,9 @@
     <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2?v=1" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/geist.css?v=3" />
     <link rel="stylesheet" href="/assets/tokens.css?v=3" />
-    <link rel="stylesheet" href="/docs/docs.css?v=11" />
+    <link rel="stylesheet" href="/docs/docs.css?v=12" />
     <!-- Tema salvo é aplicado antes da primeira pintura; o restante do comportamento espera o DOM. -->
-    <script src="/docs/docs.js?v=7"></script>
+    <script src="/docs/docs.js?v=8"></script>
     <script src="/assets/landing.js?v=10" defer></script>
     <script src="/assets/table-scroll.js?v=1" defer></script>
     <script type="application/ld+json">
@@ -156,7 +156,7 @@
 
         <div class="top-actions">
           <nav class="top-links" aria-label="Links do projeto">
-            <a href="#planos">Planos</a>
+            <a href="/docs/planos-limites">Planos</a>
             <a href="/novidades">Novidades</a>
           </nav>
           <a class="top-cta" href="/manager/login">Painel</a>
@@ -205,9 +205,9 @@
               <svg class="ico side-chev" aria-hidden="true"><use href="#i-chev-down" /></svg>
             </button>
             <ul id="side-comecar">
-              <li><a href="#visao-geral" data-nav-link>Visão geral</a></li>
-              <li><a href="#primeiros-passos" data-nav-link>Primeiros passos</a></li>
-              <li><a href="#conexao" data-nav-link>Conexão da instância</a></li>
+              <li><a href="/docs/visao-geral" data-nav-link data-view="visao-geral">Visão geral</a></li>
+              <li><a href="/docs/primeiros-passos" data-nav-link data-view="primeiros-passos">Primeiros passos</a></li>
+              <li><a href="/docs/conexao" data-nav-link data-view="conexao">Conexão da instância</a></li>
             </ul>
           </div>
           <div class="side-group" data-side-group>
@@ -217,10 +217,10 @@
               <svg class="ico side-chev" aria-hidden="true"><use href="#i-chev-down" /></svg>
             </button>
             <ul id="side-atendimento">
-              <li><a href="#atendente-ia" data-nav-link>Atendente de IA</a></li>
-              <li><a href="#leads" data-nav-link>Leads</a></li>
-              <li><a href="#agenda" data-nav-link>Agenda</a></li>
-              <li><a href="#processos" data-nav-link>Processos</a></li>
+              <li><a href="/docs/atendente-ia" data-nav-link data-view="atendente-ia">Atendente de IA</a></li>
+              <li><a href="/docs/leads" data-nav-link data-view="leads">Leads</a></li>
+              <li><a href="/docs/agenda" data-nav-link data-view="agenda">Agenda</a></li>
+              <li><a href="/docs/processos" data-nav-link data-view="processos">Processos</a></li>
             </ul>
           </div>
           <div class="side-group" data-side-group>
@@ -230,16 +230,15 @@
               <svg class="ico side-chev" aria-hidden="true"><use href="#i-chev-down" /></svg>
             </button>
             <ul id="side-operacao">
-              <li><a href="#equipe-seguranca" data-nav-link>Equipe e segurança</a></li>
-              <li><a href="#planos-limites" data-nav-link>Planos e limites</a></li>
-              <li><a href="#operacao" data-nav-link>Operação e deploy</a></li>
-              <li><a href="#perguntas-frequentes" data-nav-link>Perguntas frequentes</a></li>
+              <li><a href="/docs/equipe-seguranca" data-nav-link data-view="equipe-seguranca">Equipe e segurança</a></li>
+              <li><a href="/docs/planos-limites" data-nav-link data-view="planos-limites">Planos e limites</a></li>
+              <li><a href="/docs/perguntas-frequentes" data-nav-link data-view="perguntas-frequentes">Perguntas frequentes</a></li>
             </ul>
           </div>
           <p class="side-empty" data-side-empty hidden>Nenhuma seção corresponde à busca.</p>
         </nav>
         <div class="side-foot">
-          <p>Esta página resume o conteúdo público do produto. Use a busca ou a navegação para encontrar uma seção.</p>
+          <p>Aqui está o conteúdo público do produto. Use a busca ou a navegação para encontrar uma seção.</p>
         </div>
       </aside>
 
@@ -255,7 +254,7 @@
               <span class="btn-label-full">Falar no WhatsApp</span>
               <span class="btn-label-short">WhatsApp</span>
             </a>
-            <a class="btn btn-quiet" href="#planos">
+            <a class="btn btn-quiet" href="/docs/planos-limites">
               <span class="btn-label-full">Ver planos e preços</span>
               <span class="btn-label-short">Ver planos</span>
             </a>
@@ -267,37 +266,37 @@
 
           <span id="produto"></span><span id="recursos"></span>
           <div class="entry-grid">
-            <a class="entry-card" href="#primeiros-passos">
+            <a class="entry-card" href="/docs/primeiros-passos">
               <span class="entry-ico" aria-hidden="true"><svg class="ico"><use href="#i-book" /></svg></span>
               <span class="entry-title">Primeiros passos</span>
               <span class="entry-text">Dados, ordem de configuração e checklist de entrega de um cliente.</span>
               <span class="entry-go">Ler seção <svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
             </a>
-            <a class="entry-card" href="#conexao">
+            <a class="entry-card" href="/docs/conexao">
               <span class="entry-ico" aria-hidden="true"><svg class="ico"><use href="#i-plug" /></svg></span>
               <span class="entry-title">Conexão da instância</span>
               <span class="entry-text">QR code do WhatsApp Web ou Cloud API oficial da Meta, com os cuidados de cada canal.</span>
               <span class="entry-go">Ler seção <svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
             </a>
-            <a class="entry-card" href="#atendente-ia">
+            <a class="entry-card" href="/docs/atendente-ia">
               <span class="entry-ico" aria-hidden="true"><svg class="ico"><use href="#i-bot" /></svg></span>
               <span class="entry-title">Atendente de IA</span>
               <span class="entry-text">Instruções, memória, áudio, foto, PDF, pausa humana e perfil ético.</span>
               <span class="entry-go">Ler seção <svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
             </a>
-            <a class="entry-card" href="#leads">
+            <a class="entry-card" href="/docs/leads">
               <span class="entry-ico" aria-hidden="true"><svg class="ico"><use href="#i-users" /></svg></span>
               <span class="entry-title">Leads e Agenda</span>
               <span class="entry-text">Triagem interna dos atendimentos, agendamentos, lembretes e Google Agenda.</span>
               <span class="entry-go">Ler seção <svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
             </a>
-            <a class="entry-card" href="#processos">
+            <a class="entry-card" href="/docs/processos">
               <span class="entry-ico" aria-hidden="true"><svg class="ico"><use href="#i-scale" /></svg></span>
               <span class="entry-title">Processos</span>
               <span class="entry-text">Para escritórios de advocacia: andamentos do DataJud e publicações do DJEN por OAB.</span>
               <span class="entry-go">Ler seção <svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
             </a>
-            <a class="entry-card" href="#equipe-seguranca">
+            <a class="entry-card" href="/docs/equipe-seguranca">
               <span class="entry-ico" aria-hidden="true"><svg class="ico"><use href="#i-shield" /></svg></span>
               <span class="entry-title">Segurança e limites</span>
               <span class="entry-text">Acessos, LGPD, retenção, proteções técnicas, franquia e limites do plano.</span>
@@ -349,13 +348,6 @@
               </div>
             </div>
             <div class="fact">
-              <span class="fact-ico" aria-hidden="true"><svg class="ico"><use href="#i-clock" /></svg></span>
-              <div>
-                <h4>Cache e keep-alive</h4>
-                <p>Redis (Render Key Value Free), sem persistência, e um GET periódico para o serviço não dormir.</p>
-              </div>
-            </div>
-            <div class="fact">
               <span class="fact-ico" aria-hidden="true"><svg class="ico"><use href="#i-monitor" /></svg></span>
               <div>
                 <h4>Painel e site</h4>
@@ -395,13 +387,6 @@
             <li><strong>Leads é uso interno.</strong> A ficha de triagem nunca é enviada ao cliente, e não existe nota numérica de pessoas.</li>
             <li><strong>Dados sob controle.</strong> Retenção configurável, banco isolado por instância quando ligado e acessos conferidos no servidor.</li>
           </ul>
-
-          <div class="callout callout-note">
-            <svg class="callout-ico" aria-hidden="true"><use href="#i-info" /></svg>
-            <div>
-              <p><strong>Fonte de verdade.</strong> Esta página resume o manual operacional e é a referência pública do produto.</p>
-            </div>
-          </div>
         </section>
 
         <section class="doc-section" id="primeiros-passos" aria-labelledby="primeiros-passos-h" data-section data-title="Primeiros passos">
@@ -426,7 +411,7 @@
               <span class="step-n" aria-hidden="true">1</span>
               <div>
                 <h4>Escreva o prompt</h4>
-                <p>Use <code>prompts/exemplo-advocacia.md</code> como ponto de partida e ajuste nome, áreas, horários e regras. O prompt é a mensagem de sistema do bot.</p>
+                <p>Comece pelas informações do negócio: nome, áreas, horários e regras. O prompt é a mensagem de sistema do bot.</p>
               </div>
             </li>
             <li>
@@ -477,14 +462,12 @@
             <li>Plano e limites configurados, com <code>unknownMessage</code> em português e grupos ignorados.</li>
             <li>Escritório de advocacia: <code>ethicsProfile: "advocacia"</code> ligado e prompt revisado.</li>
             <li>Cliente avisado sobre as políticas e os limites da Meta, o fair use e o risco do WhatsApp Web.</li>
-            <li>Termo de serviço e de tratamento de dados aceitos, com a cobrança da implantação.</li>
+            <li>Termo de serviço e de tratamento de dados aceitos.</li>
           </ul>
 
           <h3 id="primeiros-numero-adicional">Número adicional do mesmo cliente</h3>
           <p>
-            Cada número adicional é outra instância, com mensalidade e franquia próprias. O script de onboarding aceita
-            <code>COPIAR_DE=&lt;instância-origem&gt;</code> para copiar prompt, campos do bot, settings, Leads e
-            Comportamento. A chave OpenAI e o plano são informados de novo, e Agenda e Processos ficam desligados para
+            Cada número adicional é outra instância, com mensalidade e franquia próprias. A chave OpenAI e o plano são informados de novo, e Agenda e Processos ficam desligados para
             configurar no painel, porque horários e OAB costumam mudar por número.
           </p>
 
@@ -521,7 +504,7 @@
             <svg class="callout-ico" aria-hidden="true"><use href="#i-alert" /></svg>
             <div>
               <p><strong>WhatsApp Web não é oficial.</strong> O número pode ser bloqueado, principalmente com disparos em
-              massa. O aviso de risco deve estar por escrito nos termos; a API oficial é a alternativa.</p>
+              massa. A API oficial é a alternativa.</p>
             </div>
           </div>
 
@@ -562,8 +545,7 @@ curl -X POST "$SERVER_URL/instance/create" \
           <div class="callout callout-warn">
             <svg class="callout-ico" aria-hidden="true"><use href="#i-alert" /></svg>
             <div>
-              <p><strong>Pausa humana na Cloud API.</strong> Depende da Coexistence e dos ecos de mensagem. O código já
-              trata esses ecos, mas o fluxo ainda não foi validado com um número real. Sem Coexistence não há app para a
+              <p><strong>Pausa humana na Cloud API.</strong> Depende da Coexistence e dos ecos de mensagem. Sem Coexistence não há app para a
               equipe responder e, portanto, não há eco: use a pausa manual pelo painel ou a API.</p>
             </div>
           </div>
@@ -605,7 +587,7 @@ curl -X POST "$SERVER_URL/instance/create" \
           <h3 id="ia-tempo">Tempo de resposta</h3>
           <p>
             O tempo medido é de aproximadamente 10 s de espera do debounce mais 18 a 26 s da OpenAI, ou seja,
-            <strong>cerca de 30 a 40 s</strong>. Não prometa resposta imediata nem um número menor.
+            <strong>cerca de 30 a 40 s</strong>.
           </p>
 
           <h3 id="ia-pausa">Pausa humana</h3>
@@ -688,14 +670,6 @@ curl -X POST "$SERVER_URL/openai/settings/escritorio-silva" \
               e um <code>maxTokens</code> maior (por exemplo 2000) para eles.</p>
             </div>
           </div>
-
-          <div class="callout callout-warn">
-            <svg class="callout-ico" aria-hidden="true"><use href="#i-alert" /></svg>
-            <div>
-              <p><strong>A validar em produção.</strong> A leitura de PDF pelo modelo do bot ainda não foi confirmada em
-              produção. Se o modelo recusar o arquivo, a IA recebe só a descrição do documento e o atendimento continua.</p>
-            </div>
-          </div>
         </section>
 
         <section class="doc-section" id="leads" aria-labelledby="leads-h" data-section data-title="Leads">
@@ -775,7 +749,7 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
             <li>Base legal: legítimo interesse em organizar o atendimento que o próprio titular iniciou e procedimentos preliminares a contrato. A empresa é o controlador; o WhatsAI é o operador.</li>
             <li>A ficha guarda só o necessário para a triagem. A parte contrária serve para a verificação de conflito de interesses que o advogado deve fazer.</li>
             <li>As mensagens saem pelo prazo de Retenção (LGPD); as fichas de Leads ficam e devem ser excluídas conforme o termo de tratamento de dados.</li>
-            <li>Apresente o recurso como <strong>organizar os atendimentos e a triagem</strong>; a IA não oferece serviços a terceiros nem incentiva ninguém a processar.</li>
+            <li>O recurso serve para <strong>organizar os atendimentos e a triagem</strong>; a IA não oferece serviços a terceiros nem incentiva ninguém a processar.</li>
           </ul>
 
           <div class="callout callout-ok">
@@ -825,9 +799,8 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
           <div class="callout callout-warn">
             <svg class="callout-ico" aria-hidden="true"><use href="#i-alert" /></svg>
             <div>
-              <p><strong>Cloud API e validação.</strong> Fora da janela de 24 h a Meta exige template pago, que não está
-              implementado: o lembrete falha e fica registrado como não enviado. Antes de vender a Agenda como pronta,
-              valide o agendamento real pela IA com o modelo do bot e os lembretes em um número de teste.</p>
+              <p><strong>Cloud API.</strong> Fora da janela de 24 h a Meta exige template pago, que não está
+              implementado: o lembrete falha e fica registrado como não enviado.</p>
             </div>
           </div>
         </section>
@@ -843,7 +816,7 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
             <table>
               <thead><tr><th>Fonte</th><th>O que traz</th><th>Acesso</th></tr></thead>
               <tbody>
-                <tr><td>DataJud (CNJ), API Pública</td><td>Capa do processo (classe, assuntos, órgão julgador, ajuizamento) e movimentações.</td><td>API pública, com chave pública do CNJ. Pode ser trocada por variável no Render sem deploy de código.</td></tr>
+                <tr><td>DataJud (CNJ), API Pública</td><td>Capa do processo (classe, assuntos, órgão julgador, ajuizamento) e movimentações.</td><td>API pública, com chave pública do CNJ.</td></tr>
                 <tr><td>DJEN / Comunica PJe</td><td>Intimações, citações e editais: tribunal, processo, tipo, data, texto e link.</td><td>API do Comunica PJe, sem chave, consultada pela OAB e UF.</td></tr>
               </tbody>
             </table>
@@ -864,7 +837,6 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
             <li>A IA pode responder sobre processo quando isso é ligado por processo e o contato está vinculado. Ela recebe só as datas das últimas atualizações daquele contato e responde de forma neutra, sem interpretar, oferecendo encaminhar ao advogado.</li>
             <li>Um temporizador interno roda a cada 5 min, mas só consulta o banco quando algo está vencido (padrão de 6 h por processo) ou depois de uma alteração pela API.</li>
             <li>Lote pequeno: 5 processos e 2 OABs por rodada, uma consulta externa por vez, com espera crescente em erros.</li>
-            <li>Recomendado criar um job no cron-job.org para <code>POST /processos/tick</code> a cada 15 min com a chave global, porque o Render free dorme.</li>
             <li>O escritório precisa informar os números e a UF da OAB de cada advogado, a lista de processos, os números da equipe e, para cada processo, o WhatsApp do cliente com autorização.</li>
           </ul>
 
@@ -879,7 +851,6 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
 
           <h3 id="processos-cuidados">Cuidados e LGPD</h3>
           <ul class="doc-list">
-            <li>O DJEN costuma responder 403 a servidores fora do Brasil; o DataJud continua funcionando. Nesse caso, configure um repasse no Brasil para o DJEN.</li>
             <li>Os termos do DataJud limitam o uso a 120 requisições por minuto e a uso não comercial. O uso previsto é o escritório acompanhar os próprios processos; revenda dos dados não é permitida.</li>
             <li>Os dados vêm de fontes públicas, mas são dados pessoais: o escritório é o controlador e o WhatsAI é operador.</li>
             <li>Cadastre só processos de clientes do escritório, vincule o contato com autorização e remova os processos encerrados.</li>
@@ -935,26 +906,11 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
           <ul class="doc-list">
             <li>Site e painel com Content-Security-Policy sem <code>unsafe-inline</code> para scripts, <code>frame-ancestors 'none'</code>, <code>X-Frame-Options: DENY</code>, <code>nosniff</code>, Referrer-Policy, Permissions-Policy e Cross-Origin-Opener-Policy.</li>
             <li>API sem <code>X-Powered-By</code>, com cabeçalhos básicos em toda resposta e chaves comparadas em tempo constante.</li>
-            <li>Limite de chaves erradas por IP: 40 falhas em 10 minutos bloqueiam o IP por 15 minutos com resposta 429; a chave global continua entrando.</li>
+            <li>Limite de chaves erradas por IP: 40 falhas em 10 minutos bloqueiam o IP por 15 minutos com resposta 429.</li>
             <li>Códigos de acesso do cliente são guardados só como hash SHA-256 e as regras de módulo são conferidas no servidor em cada requisição.</li>
             <li>Chaves OpenAI, tokens e segredos aparecem sempre mascarados no painel e no MCP.</li>
             <li>O log de inicialização não mostra mais a URL do banco.</li>
           </ul>
-
-          <h3 id="seguranca-equipe">Equipe</h3>
-          <p>
-            A API de login por pessoa com Google, sessão revogável e quadro de acessos já existe (etapa 1). O painel ainda
-            entra pela chave global; a tela de login por pessoa e os papéis entram na etapa 2.
-          </p>
-
-          <div class="callout callout-bad">
-            <svg class="callout-ico" aria-hidden="true"><use href="#i-alert" /></svg>
-            <div>
-              <p><strong>Nunca compartilhe a chave global.</strong> Ela é super-admin e dá acesso a todas as instâncias e
-              credenciais. O cliente usa o código <code>wac_</code> dele. Se houver suspeita de exposição, rotacione a
-              chave e os tokens.</p>
-            </div>
-          </div>
 
           <p>
             A página pública <a href="/seguranca">Segurança e privacidade</a> detalha o que está implementado. O WhatsAI
@@ -977,10 +933,9 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
               </thead>
               <tbody>
                 <tr><td>Mensalidade</td><td>R$ 437</td><td>R$ 767</td><td>R$ 1.427</td></tr>
-                <tr><td>Implantação, cobrada uma vez</td><td>R$ 1.800</td><td>R$ 3.500</td><td>a partir de R$ 6.400</td></tr>
                 <tr><td>Respostas da IA incluídas por mês</td><td>2.000</td><td>5.000</td><td>10.000</td></tr>
                 <tr><td>Números incluídos</td><td>1</td><td>1</td><td>1</td></tr>
-                <tr><td>Número adicional (outra instância, mesmos recursos e franquia)</td><td>R$ 287/mês + R$ 590</td><td>R$ 497/mês + R$ 1.080</td><td>R$ 927/mês + a partir de R$ 1.800 + aprovação da Meta</td></tr>
+                <tr><td>Número adicional (outra instância, mesmos recursos e franquia)</td><td>R$ 287/mês</td><td>R$ 497/mês</td><td>R$ 927/mês + aprovação da Meta</td></tr>
                 <tr><td>Ajustes nas instruções por mês</td><td>2</td><td>4</td><td>8</td></tr>
                 <tr><td>Integrações sob medida incluídas</td><td>Não</td><td>1</td><td>2</td></tr>
                 <tr><td>Áudio, foto e PDF</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
@@ -993,12 +948,12 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
 
           <h3 id="planos-condicoes">Condições comerciais</h3>
           <ul class="doc-list">
-            <li><strong>Sem fidelidade:</strong> mensalidade mês a mês; cancelamento com 30 dias de aviso, sem multa. A implantação não é devolvida.</li>
+            <li><strong>Sem fidelidade:</strong> mensalidade mês a mês; cancelamento com 30 dias de aviso, sem multa.</li>
             <li>Pagamento anual antecipado tem 10% de desconto na mensalidade.</li>
             <li><strong>Excedente:</strong> R$ 49 por bloco de 1.000 respostas.</li>
-            <li><strong>Piloto assistido de 14 dias:</strong> R$ 690, abatido da implantação.</li>
+            <li><strong>Piloto assistido de 14 dias:</strong> R$ 690.</li>
             <li>Propostas enviadas antes mantêm os preços durante a validade.</li>
-            <li>O número adicional acompanha os recursos e a franquia do plano; ele cobre a OpenAI da franquia, a parte do Render e o projeto Neon da instância.</li>
+            <li>O número adicional acompanha os recursos e a franquia do plano.</li>
           </ul>
 
           <h3 id="planos-resposta">O que conta como resposta</h3>
@@ -1036,127 +991,6 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
           </ul>
         </section>
 
-        <section class="doc-section" id="operacao" aria-labelledby="operacao-h" data-section data-title="Operação e deploy">
-          <h2 id="operacao-h">Operação e deploy <a class="anchor" href="#operacao" aria-label="Link para a seção Operação e deploy">#</a></h2>
-          <p class="section-lead">
-            O repositório é a fonte de tudo e o <code>main</code> publica sozinho: a API vai para o Render e o site, o
-            painel e esta documentação vão para a Vercel.
-          </p>
-
-          <h3 id="operacao-infra">Infraestrutura</h3>
-          <div class="fact-grid">
-            <div class="fact">
-              <span class="fact-ico" aria-hidden="true"><svg class="ico"><use href="#i-terminal" /></svg></span>
-              <div><h4>API</h4><p>Render, região Ohio, um serviço web para todas as instâncias.</p></div>
-            </div>
-            <div class="fact">
-              <span class="fact-ico" aria-hidden="true"><svg class="ico"><use href="#i-db" /></svg></span>
-              <div><h4>Banco</h4><p>Neon: projeto principal mais um projeto por instância com Banco próprio.</p></div>
-            </div>
-            <div class="fact">
-              <span class="fact-ico" aria-hidden="true"><svg class="ico"><use href="#i-clock" /></svg></span>
-              <div><h4>Cache</h4><p>Render Key Value Free, sem persistência; as chaves do WhatsApp também ficam no Postgres.</p></div>
-            </div>
-            <div class="fact">
-              <span class="fact-ico" aria-hidden="true"><svg class="ico"><use href="#i-monitor" /></svg></span>
-              <div><h4>Site e painel</h4><p>Vercel, com os arquivos estáticos de <code>manager/dist</code>.</p></div>
-            </div>
-            <div class="fact">
-              <span class="fact-ico" aria-hidden="true"><svg class="ico"><use href="#i-bot" /></svg></span>
-              <div><h4>OpenAI</h4><p>Chave por cliente e um bot por instância.</p></div>
-            </div>
-            <div class="fact">
-              <span class="fact-ico" aria-hidden="true"><svg class="ico"><use href="#i-clock" /></svg></span>
-              <div><h4>Keep-alive</h4><p>GET <code>/</code> a cada 5 min no cron-job.org; opcionais para Agenda e Processos.</p></div>
-            </div>
-          </div>
-
-          <h3 id="operacao-deploy">Fluxo de deploy</h3>
-          <ol class="steps steps-compact">
-            <li><span class="step-n" aria-hidden="true">1</span><div><h4>Branch e PR</h4><p>Cada tarefa em uma branch própria, com PR e as checagens automáticas verdes antes do squash no <code>main</code>.</p></div></li>
-            <li><span class="step-n" aria-hidden="true">2</span><div><h4>API no Render</h4><p>Mudanças em <code>src/</code>, <code>prisma/</code>, <code>Dockerfile</code> ou <code>render.yaml</code> disparam o deploy automático. A API fica cerca de 4 minutos fora e reconecta as instâncias: faça fora do horário comercial.</p></div></li>
-            <li><span class="step-n" aria-hidden="true">3</span><div><h4>Site e painel na Vercel</h4><p>O workflow <strong>Deploy Manager</strong> publica <code>manager/dist</code> a cada push no <code>main</code> que muda esses arquivos. Mudança só estática leva <code>[skip render]</code> no título do squash para não reiniciar a API.</p></div></li>
-            <li><span class="step-n" aria-hidden="true">4</span><div><h4>Confira depois do deploy</h4><p>Veja o deploy <code>live</code> no Render e o estado da instância; o esperado é <code>open</code>. As checagens automáticas cobrem lint, formatação, build, tipos, unitários, integração, patches do painel, Docker e segurança.</p></div></li>
-          </ol>
-
-          <h3 id="operacao-monitoramento">Monitoramento e backups</h3>
-          <ul class="doc-list">
-            <li>A <strong>Observabilidade</strong> reúne Neon, Render, Vercel, OpenAI, WhatsApp, Plano e uso e bancos próprios, com cache de 60 s e botão de atualizar.</li>
-            <li>Avisos ao administrador pelo WhatsApp: chave OpenAI inválida, sem crédito ou sem o modelo, e instância desconectada por mais de 10 minutos. O mesmo aviso não se repete por 6 horas; não há aviso por e-mail.</li>
-            <li>Backup: snapshots do Neon mais <code>pg_dump</code> mensal do projeto principal e de cada projeto de instância.</li>
-            <li>Monitore diariamente as chaves OpenAI, a franquia, instâncias <code>close</code>, sessões travadas e os erros no log do Render.</li>
-            <li>Rotacione a chave global, os tokens e as chaves OpenAI em caso de vazamento.</li>
-          </ul>
-
-          <h3 id="operacao-mcp">Assistentes de IA (MCP)</h3>
-          <p>
-            A API tem um servidor MCP embutido em <code>POST /mcp</code>, no mesmo serviço. A chave global vê todas as
-            instâncias; o token de uma instância vê só aquela instância. As ferramentas de escrita são marcadas para o
-            cliente pedir confirmação, e não existe no MCP apagar ou desconectar instância, reiniciar, apagar mensagens,
-            SQL livre, variáveis de ambiente ou criar e ver chaves.
-          </p>
-          <div class="code-block">
-            <div class="code-head">
-              <span>bash</span>
-              <button class="copy-btn" type="button" aria-label="Copiar código" data-copy>
-                <svg class="ico copy-ico" aria-hidden="true"><use href="#i-copy" /></svg>
-                <svg class="ico check-ico" aria-hidden="true"><use href="#i-check" /></svg>
-                <span class="copy-label sr">Copiar</span>
-              </button>
-            </div>
-            <pre><code># No seu shell: AUTH_HEADER="apikey: $WHATSAPP_API_KEY"
-claude mcp add --transport http whatsai https://&lt;url-da-api&gt;/mcp \
-  --header "$AUTH_HEADER"</code></pre>
-          </div>
-
-          <h3 id="operacao-local">Rodando localmente</h3>
-          <div class="code-block">
-            <div class="code-head">
-              <span>bash</span>
-              <button class="copy-btn" type="button" aria-label="Copiar código" data-copy>
-                <svg class="ico copy-ico" aria-hidden="true"><use href="#i-copy" /></svg>
-                <svg class="ico check-ico" aria-hidden="true"><use href="#i-check" /></svg>
-                <span class="copy-label sr">Copiar</span>
-              </button>
-            </div>
-            <pre><code>npm install
-cp .env.example .env
-export DATABASE_PROVIDER=postgresql
-npm run db:generate
-npm run db:deploy
-npm run dev:server</code></pre>
-          </div>
-          <p>
-            Preencha o <code>.env</code> com banco, chave global e OpenAI, e nunca o commite. A suíte completa roda nas checagens automáticas; localmente, use os testes só para depurar uma checagem vermelha.
-          </p>
-
-          <h3 id="operacao-problemas">Problemas comuns</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Sintoma</th><th>Causa ou solução</th></tr></thead>
-              <tbody>
-                <tr><td>Aba de integração em spinner com erro vermelho</td><td>Flag <code>*_ENABLED</code> desligada no Render; confira o <code>render.yaml</code> e faça redeploy.</td></tr>
-                <tr><td>A API demora cerca de 1 min na primeira chamada</td><td>O Render free dormiu; o keep-alive deve evitar.</td></tr>
-                <tr><td>Instância <code>connecting</code> eterna</td><td>Token, Phone Number ID ou WABA inválidos, ou número não verificado; revise as credenciais e reconecte.</td></tr>
-                <tr><td>Bot parou de responder a um contato</td><td>Provável pausa humana: veja <code>fetchSessions</code> e o campo <code>humanPause</code>; reative com <code>changeStatus</code> <code>opened</code>.</td></tr>
-                <tr><td>Erro <code>Unsupported parameter: 'max_tokens'</code></td><td>Modelo de raciocínio exige <code>max_completion_tokens</code>; deixe <code>tokenParam: "auto"</code>.</td></tr>
-                <tr><td>Log <code>not stored (P1001)</code> ou falha ao salvar mensagens</td><td>Banco inacessível (Neon acordando). Use o endpoint pooled com <code>connect_timeout=15&amp;pool_timeout=20</code>.</td></tr>
-                <tr><td>IA parou em todos os contatos de uma instância</td><td>Confira o cartão OpenAI ou <code>GET /openai-health/{instancia}</code>: crédito, chave e modelo. Depois, veja Plano e limites.</td></tr>
-                <tr><td>"Banco próprio" desabilitado na Nova instância</td><td>Cota de projetos do Neon no fim (padrão 100) ou <code>DB_PER_INSTANCE_ENABLED</code> desligado.</td></tr>
-                <tr><td>DJEN com erro HTTP 403 em Processos</td><td>Bloqueio geográfico (Render em Ohio); configure <code>DJEN_BASE_URL</code> com um repasse no Brasil.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout-warn">
-            <svg class="callout-ico" aria-hidden="true"><use href="#i-alert" /></svg>
-            <div>
-              <p><strong>Render free dorme.</strong> Sem keep-alive, o serviço dorme em 15 min. A primeira chamada depois de
-              um período parado pode levar cerca de 50 s; se o cliente der timeout, repita. Para o MCP, isso vale também.</p>
-            </div>
-          </div>
-        </section>
-
         <section class="doc-section" id="perguntas-frequentes" aria-labelledby="perguntas-frequentes-h" data-section data-title="Perguntas frequentes">
           <span id="duvidas"></span>
           <h2 id="perguntas-frequentes-h">Perguntas frequentes <a class="anchor" href="#perguntas-frequentes" aria-label="Link para a seção Perguntas frequentes">#</a></h2>
@@ -1172,13 +1006,13 @@ npm run dev:server</code></pre>
             <details class="faq">
               <summary>O número do WhatsApp pode ser bloqueado?</summary>
               <div class="faq-body">
-                <p>Sim, no WhatsApp Web (Baileys). Ele não é oficial e o número pode ser bloqueado, principalmente com disparos em massa. O risco deve estar por escrito nos termos, e a Cloud API oficial da Meta é a alternativa. O WhatsAI não promete isenção de bloqueio por violação de política.</p>
+                <p>Sim, no WhatsApp Web (Baileys). Ele não é oficial e o número pode ser bloqueado, principalmente com disparos em massa. A Cloud API oficial da Meta é a alternativa. O WhatsAI não promete isenção de bloqueio por violação de política.</p>
               </div>
             </details>
             <details class="faq">
               <summary>Quanto tempo a IA leva para responder?</summary>
               <div class="faq-body">
-                <p>O tempo medido é de cerca de 30 a 40 s: aproximadamente 10 s de espera do debounce mais 18 a 26 s da OpenAI. Não prometa resposta imediata.</p>
+                <p>O tempo medido é de cerca de 30 a 40 s: aproximadamente 10 s de espera do debounce mais 18 a 26 s da OpenAI.</p>
               </div>
             </details>
             <details class="faq">
@@ -1202,7 +1036,7 @@ npm run dev:server</code></pre>
             <details class="faq">
               <summary>A IA marca consultas sozinha?</summary>
               <div class="faq-body">
-                <p>Somente com a Agenda ligada e as permissões concedidas. O servidor confere disponibilidade, bloqueios, antecedência e conflitos antes de gravar; o contato só vê os próprios agendamentos. A Agenda vem desligada por padrão e ainda precisa de validação com um número real antes de ser vendida como pronta.</p>
+                <p>Somente com a Agenda ligada e as permissões concedidas. O servidor confere disponibilidade, bloqueios, antecedência e conflitos antes de gravar; o contato só vê os próprios agendamentos. A Agenda vem desligada por padrão.</p>
               </div>
             </details>
             <details class="faq">
@@ -1232,7 +1066,7 @@ npm run dev:server</code></pre>
             <details class="faq">
               <summary>O plano tem fidelidade?</summary>
               <div class="faq-body">
-                <p>Não. A mensalidade é mês a mês e o cancelamento pede 30 dias de aviso, sem multa. A implantação não é devolvida. O pagamento anual antecipado tem 10% de desconto na mensalidade.</p>
+                <p>Não. A mensalidade é mês a mês e o cancelamento pede 30 dias de aviso, sem multa. O pagamento anual antecipado tem 10% de desconto na mensalidade.</p>
               </div>
             </details>
           </div>
@@ -1265,7 +1099,6 @@ npm run dev:server</code></pre>
           <li><a href="#processos" data-toc-link>Processos</a></li>
           <li><a href="#equipe-seguranca" data-toc-link>Equipe e segurança</a></li>
           <li><a href="#planos-limites" data-toc-link>Planos e limites</a></li>
-          <li><a href="#operacao" data-toc-link>Operação e deploy</a></li>
           <li><a href="#perguntas-frequentes" data-toc-link>Perguntas frequentes</a></li>
         </ul>
       </aside>
@@ -1279,7 +1112,7 @@ npm run dev:server</code></pre>
         <nav class="foot-col" aria-labelledby="foot-produto">
           <p class="foot-h" id="foot-produto">Produto</p>
           <ul>
-            <li><a href="#planos">Planos</a></li>
+            <li><a href="/docs/planos-limites">Planos</a></li>
             <li><a href="/novidades">Novidades</a></li>
             <li><a href="/status">Status</a></li>
           </ul>

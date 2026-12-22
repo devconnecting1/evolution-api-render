@@ -19,11 +19,11 @@ Use este resumo para responder perguntas de pessoas interessadas no WhatsAI. Fon
 
 Mensalidade mês a mês, sem fidelidade, 1 número por plano:
 
-| Plano | Mensalidade | Implantação | Respostas da IA/mês |
-| --- | --- | --- | --- |
-| Essencial | R$ 437 | R$ 1.800 | 2.000 |
-| Profissional | R$ 767 | R$ 3.500 | 5.000 |
-| Premium | R$ 1.427 | a partir de R$ 6.400 | 10.000 |
+| Plano | Mensalidade | Respostas da IA/mês |
+| --- | --- | --- |
+| Essencial | R$ 437 | 2.000 |
+| Profissional | R$ 767 | 5.000 |
+| Premium | R$ 1.427 | 10.000 |
 
 Número adicional: R$ 287, R$ 497 ou R$ 927 por mês, conforme o plano. Excedente: R$ 49 a cada 1.000 respostas.
 

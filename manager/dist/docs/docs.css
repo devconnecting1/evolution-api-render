@@ -182,6 +182,7 @@ th {
   top: 0;
   z-index: 50;
   background: var(--d-bg);
+  border-bottom: 1px solid var(--d-border);
 }
 
 .topbar-in {
@@ -919,6 +920,14 @@ h1 {
   padding-top: 64px;
 }
 
+/* Documentação paginada (docs.js): uma seção por endereço. Sem JavaScript, tudo continua numa página só. */
+html.paged:not(.paged-ready) .content {
+  visibility: hidden;
+}
+html.paged .doc-section {
+  padding-top: 0;
+}
+
 .doc-section > h2 {
   margin: 0 0 30px;
   font-size: var(--type-title-size);
@@ -1528,6 +1537,7 @@ td strong {
 /* ------------------------------------------------------------------------------------------------ rodapé */
 .doc-footer {
   background: var(--d-bg);
+  border-top: 1px solid var(--d-border);
 }
 .foot-in {
   display: grid;
