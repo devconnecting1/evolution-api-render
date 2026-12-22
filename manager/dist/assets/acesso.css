@@ -128,7 +128,7 @@ body {
   max-width: 364px;
 }
 
-.brand {
+.card .brand {
   display: flex;
   width: fit-content;
   align-items: center;
@@ -141,7 +141,7 @@ body {
   text-decoration: none;
 }
 
-.brand::after {
+.card .brand::after {
   display: none;
 }
 
