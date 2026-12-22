@@ -1534,64 +1534,6 @@ td strong {
   font-weight: 500;
 }
 
-/* ------------------------------------------------------------------------------------------------ rodapé */
-.doc-footer {
-  background: var(--d-bg);
-  border-top: 1px solid var(--d-border);
-}
-.foot-in {
-  display: grid;
-  grid-template-columns: minmax(240px, 2fr) repeat(3, minmax(160px, 1fr));
-  gap: 32px;
-  width: 100%;
-  max-width: 1920px;
-  margin: 0 auto;
-  padding: 48px 32px 32px;
-}
-.foot-h {
-  margin: 0 0 10px;
-  color: var(--d-text-3);
-  font-family: var(--d-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-.foot-col ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.foot-col li {
-  margin: 6px 0;
-}
-.foot-col a {
-  color: var(--d-text-2);
-  font-size: 14px;
-  text-decoration: none;
-}
-.foot-col a:hover {
-  color: var(--d-accent);
-  text-decoration: underline;
-}
-.foot-license {
-  width: 100%;
-  max-width: 1920px;
-  margin: 0 auto;
-  padding: 20px 32px 40px;
-}
-.foot-license p {
-  max-width: 110ch;
-  margin: 0 0 6px;
-  color: var(--d-text-3);
-  font-size: 12px;
-  line-height: 1.55;
-}
-.foot-license strong {
-  color: var(--d-text-2);
-}
-
 /* cortina e drawer */
 .scrim {
   position: fixed;
@@ -1740,17 +1682,6 @@ td strong {
 }
 
 @media (max-width: 860px) {
-  .foot-in {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px 20px;
-    padding: 40px 24px 28px;
-  }
-  .foot-brand {
-    grid-column: 1 / -1;
-  }
-  .foot-license {
-    padding: 18px 24px 32px;
-  }
   .entry-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1816,12 +1747,6 @@ td strong {
   .faq-body {
     padding-left: 0;
   }
-  .foot-in {
-    padding: 36px 20px 24px;
-  }
-  .foot-license {
-    padding: 16px 20px 28px;
-  }
 }
 
 @media (max-width: 559px) {
@@ -1870,9 +1795,6 @@ td strong {
   }
   .faq summary {
     font-size: 17px;
-  }
-  .foot-in {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1928,7 +1850,6 @@ td strong {
   .scrim,
   .hero-actions,
   .entry-grid,
-  .doc-footer,
   .anchor,
   .copy-btn,
   .side-chev {
