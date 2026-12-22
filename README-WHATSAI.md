@@ -209,15 +209,15 @@ Header de autenticação: `apikey: <chave>`.
 
 ## 6. Planos e preços
 
-Preços de 10/11/2026: **sem fidelidade** (mensalidade mês a mês), uma implantação por plano e **1 número por plano**; cada número adicional é outra instância, com mensalidade própria. Propostas enviadas antes mantêm os preços durante a validade. A versão para o cliente (com o que inclui, adicionais e condições) está no **Guia comercial** (`readmes/README-COMERCIAL.md`). Custos internos, margens e roteiro de vendas ficam no Guia de Vendas interno, fora do repositório; este manual fica no repositório e nos recursos MCP `whatsai://docs/*`.
+Preços de 22/12/2026: **sem fidelidade** (mensalidade mês a mês), uma implantação por plano e **1 número por plano**; cada número adicional é outra instância, com mensalidade própria. Propostas enviadas antes mantêm os preços durante a validade. A versão para o cliente (com o que inclui, adicionais e condições) está no **Guia comercial** (`readmes/README-COMERCIAL.md`). Custos internos, margens e roteiro de vendas ficam no Guia de Vendas interno, fora do repositório; este manual fica no repositório e nos recursos MCP `whatsai://docs/*`.
 
 | | Essencial | Profissional | Premium (API oficial) |
 |---|---:|---:|---:|
-| Mensalidade | R$ 437 | R$ 767 | R$ 1.427 |
+| Mensalidade | R$ 497 | R$ 797 | R$ 1.197 |
 | Implantação, cobrada uma vez | R$ 1.800 | R$ 3.500 | a partir de R$ 6.400 |
 | Respostas da IA incluídas por mês | 2.000 | 5.000 | 10.000 |
 | Números incluídos | 1 | 1 | 1 |
-| Número adicional (outra instância, mesmos recursos e franquia) | R$ 287/mês + R$ 590 | R$ 497/mês + R$ 1.080 | R$ 927/mês + a partir de R$ 1.800 + aprovação da Meta |
+| Número adicional (outra instância, mesmos recursos e franquia) | R$ 327/mês + R$ 590 | R$ 517/mês + R$ 1.080 | R$ 777/mês + a partir de R$ 1.800 + aprovação da Meta |
 | Ajustes nas instruções por mês | 2 | 4 | 8 |
 | Integrações sob medida incluídas | – | 1 | 2 |
 | Áudio, foto e PDF | Sim | Sim | Sim |
@@ -322,6 +322,7 @@ O **status público** fica em `/status` (página no site) e em `GET /status` (JS
 
 ## 11. Registro de decisões
 
+- 22/12/2026: **novos preços mensais** (seção 6): R$ 497 / R$ 797 / R$ 1.197 por mês e número adicional R$ 327 / R$ 517 / R$ 777 (cerca de 65% da mensalidade). Implantação, piloto (R$ 690) e excedente (R$ 49 por 1.000 respostas) não mudam. Propostas enviadas antes mantêm os preços durante a validade.
 - 18/11/2026: **status público**: a página abre nos últimos **7 dias em faixas de 12 horas** (00h–12h e 12h–24h de Brasília) no lugar de 3 dias em faixas de 3 horas, e ganhou o botão de tema **Sistema / Claro / Escuro**. As faixas de 3 horas já gravadas são somadas nas de 12 horas, e o monitor externo guarda 7 dias de amostras.
 - 16/11/2026: **status público** em `/status` (página no site e JSON em `GET /status`, sem chave), no lugar da antiga página pública de Observabilidade: estado geral, grupos Atendimento e Plataforma, histórico de 3 dias em faixas de 3 horas, incidentes de 90 dias e metodologia. Lê só as visões locais Sistema e WhatsApp, em agregado, sem nomes, números, mensagens ou chaves; cache de 5 minutos e histórico em `GlobalSetting` (`public-status:v1`, sem migration), gravado quando o estado muda ou começa uma faixa nova de 3 horas, sem timer. Sem consulta, o período aparece como "Sem dados". A aba Observabilidade do manager continua privada, com a chave global. `/observability` passa a redirecionar (308) para `/status`.
 - Plano Render free por opção de custo; upgrade para Starter quando houver clientes pagantes.

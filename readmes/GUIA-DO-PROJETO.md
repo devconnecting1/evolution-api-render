@@ -103,12 +103,12 @@ alterar todos** (o teste de unidade não cobre isso; é conferência manual).
 
 | Plano | Mensalidade | Respostas de IA por mês | Implantação |
 |---|---|---|---|
-| Essencial | R$ 437 | 2.000 | R$ 1.800 |
-| Profissional | R$ 767 | 5.000 | R$ 3.500 |
-| Premium (API oficial) | R$ 1.427 | 10.000 | a partir de R$ 6.400 |
+| Essencial | R$ 497 | 2.000 | R$ 1.800 |
+| Profissional | R$ 797 | 5.000 | R$ 3.500 |
+| Premium (API oficial) | R$ 1.197 | 10.000 | a partir de R$ 6.400 |
 
 - Excedente: **R$ 49 por bloco de 1.000 respostas**.
-- Número adicional: **R$ 287 / R$ 497 / R$ 927 por mês**, com implantação de **R$ 590 / R$ 1.080 / a partir de
+- Número adicional: **R$ 327 / R$ 517 / R$ 777 por mês**, com implantação de **R$ 590 / R$ 1.080 / a partir de
   R$ 1.800**. Piloto: **R$ 690**. O Premium usa a Cloud API oficial e exige aprovação da Meta.
 - O código guarda apenas os presets (`Essencial`/`Profissional`/`Premium`) e o preço do bloco em
   `src/utils/usageLimits.ts`. **Não há cobrança automática** (Stripe/Mercado Pago): o valor é estimado no resumo.

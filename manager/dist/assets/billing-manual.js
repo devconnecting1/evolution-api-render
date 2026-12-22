@@ -141,7 +141,7 @@
     var month = entry ? entry.period : today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
     var f = {
       period: h('input', { type: 'month', id: 'wa-bm-period', required: true, value: month }),
-      amount: h('input', { type: 'text', id: 'wa-bm-amount', inputmode: 'decimal', required: true, placeholder: '437,00', value: entry ? (entry.amountCents / 100).toFixed(2).replace('.', ',') : planPrice ? (planPrice / 100).toFixed(2).replace('.', ',') : '' }),
+      amount: h('input', { type: 'text', id: 'wa-bm-amount', inputmode: 'decimal', required: true, placeholder: '497,00', value: entry ? (entry.amountCents / 100).toFixed(2).replace('.', ',') : planPrice ? (planPrice / 100).toFixed(2).replace('.', ',') : '' }),
       status: h('select', { id: 'wa-bm-status' }, Object.keys(STATUS).map(function (k) { return h('option', { value: k, text: STATUS[k][0], selected: (entry ? entry.status : 'pendente') === k }); })),
       method: h('select', { id: 'wa-bm-method' }, [h('option', { value: '', text: 'Não informar' })].concat(Object.keys(METHODS).map(function (k) { return h('option', { value: k, text: METHODS[k], selected: entry && entry.method === k }); }))),
       paidAt: h('input', { type: 'date', id: 'wa-bm-paid', value: entry && entry.paidAt ? String(entry.paidAt).slice(0, 10) : '' }),
@@ -166,7 +166,7 @@
       ev.preventDefault();
       var cents = parseMoney(f.amount.value);
       if (!/^\d{4}-\d{2}$/.test(f.period.value)) { err.textContent = 'Escolha o mês de referência.'; f.period.focus(); return; }
-      if (!cents) { err.textContent = 'Informe o valor, por exemplo 437,00.'; f.amount.focus(); return; }
+      if (!cents) { err.textContent = 'Informe o valor, por exemplo 497,00.'; f.amount.focus(); return; }
       var body = { period: f.period.value, amountCents: cents, status: f.status.value, method: f.method.value || null, paidAt: f.paidAt.value || null, note: f.note.value };
       save.disabled = true;
       save.textContent = 'Salvando…';

@@ -18,10 +18,10 @@ Site em português do Brasil. O painel (/manager) é privado e exige chave de ac
 
 ## Planos (mensalidade mês a mês, sem fidelidade; 1 número de WhatsApp por plano)
 
-- Essencial: R$ 437/mês, 2.000 respostas da IA por mês. Número adicional R$ 287/mês.
-- Profissional: R$ 767/mês, 5.000 respostas por mês, agenda, processos e uma integração. Número adicional R$ 497/mês.
-- Premium: R$ 1.427/mês, API oficial da Meta e 10.000 respostas por mês. Número adicional R$ 927/mês.
-- Excedente: R$ 49 a cada 1.000 respostas da IA. Detalhes em [Planos](https://whatsaibr.vercel.app/#planos).
+- Essencial: R$ 497/mês, 2.000 respostas da IA por mês. Número adicional R$ 327/mês.
+- Profissional: R$ 797/mês, 5.000 respostas por mês, agenda, processos e uma integração. Número adicional R$ 517/mês.
+- Premium: R$ 1.197/mês, API oficial da Meta e 10.000 respostas por mês. Número adicional R$ 777/mês.
+- Excedente: R$ 49 a cada 1.000 respostas da IA. Detalhes em [Planos](https://whatsaibr.vercel.app/docs/planos-limites).
 
 ## Contato
 

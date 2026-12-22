@@ -1,17 +1,17 @@
 # Planos e preços — WhatsAI
 
-Uma implantação, cobrada uma vez, e uma mensalidade fixa, **mês a mês e sem fidelidade**, que cobre a inteligência artificial, o servidor, o banco de dados e o suporte. Cada plano inclui **1 número de WhatsApp**; cada número a mais é somado como número adicional. Valores de 10/11/2026, válidos por 30 dias a partir do envio da proposta. Propostas enviadas antes desta data mantêm os preços durante a sua validade.
+Uma implantação, cobrada uma vez, e uma mensalidade fixa, **mês a mês e sem fidelidade**, que cobre a inteligência artificial, o servidor, o banco de dados e o suporte. Cada plano inclui **1 número de WhatsApp**; cada número a mais é somado como número adicional. Valores de 22/12/2026, válidos por 30 dias a partir do envio da proposta. Propostas enviadas antes desta data mantêm os preços durante a sua validade.
 
 ## Resumo dos planos
 
 | | Essencial | Profissional | Premium (API oficial) |
 |---|---|---|---|
-| **Mensalidade** | **R$ 437** | **R$ 767** | **R$ 1.427** |
+| **Mensalidade** | **R$ 497** | **R$ 797** | **R$ 1.197** |
 | Implantação, cobrada uma vez | R$ 1.800 | R$ 3.500 | a partir de R$ 6.400 |
 | Fidelidade | Nenhuma | Nenhuma | Nenhuma |
 | Respostas da IA incluídas por mês | 2.000 | 5.000 | 10.000 |
 | Números de WhatsApp incluídos | 1 | 1 | 1 |
-| Número adicional, com os mesmos recursos e a mesma franquia | R$ 287/mês | R$ 497/mês | R$ 927/mês + aprovação da Meta |
+| Número adicional, com os mesmos recursos e a mesma franquia | R$ 327/mês | R$ 517/mês | R$ 777/mês + aprovação da Meta |
 | Conexão | WhatsApp Web (QR code) | WhatsApp Web (QR code) | API oficial da Meta (Cloud API) |
 | Áudio, foto e PDF | Sim | Sim | Sim |
 | Leads: triagem das conversas para a equipe | Sim | Sim | Sim |
@@ -69,9 +69,9 @@ No Premium, o valor final depende das integrações e dos modelos de mensagem ne
 
 | Item | Implantação | Mensalidade |
 |---|---|---|
-| Número adicional no Essencial (2.000 respostas) | R$ 590 | R$ 287 |
-| Número adicional no Profissional (5.000 respostas) | R$ 1.080 | R$ 497 |
-| Número adicional no Premium (10.000 respostas; aprovação da Meta) | a partir de R$ 1.800 | R$ 927 |
+| Número adicional no Essencial (2.000 respostas) | R$ 590 | R$ 327 |
+| Número adicional no Profissional (5.000 respostas) | R$ 1.080 | R$ 517 |
+| Número adicional no Premium (10.000 respostas; aprovação da Meta) | a partir de R$ 1.800 | R$ 777 |
 | Integração adicional (agenda, planilha, CRM, sistema próprio) | a partir de R$ 1.200, após diagnóstico | incluída no suporte |
 | Bloco de 1.000 respostas acima da franquia | – | R$ 49 |
 | Treinamento extra ou ajuste fora da franquia (novo fluxo, novo setor) | R$ 180 por hora | – |

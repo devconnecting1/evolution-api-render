@@ -21,11 +21,11 @@ Mensalidade mês a mês, sem fidelidade, 1 número por plano:
 
 | Plano | Mensalidade | Respostas da IA/mês |
 | --- | --- | --- |
-| Essencial | R$ 437 | 2.000 |
-| Profissional | R$ 767 | 5.000 |
-| Premium | R$ 1.427 | 10.000 |
+| Essencial | R$ 497 | 2.000 |
+| Profissional | R$ 797 | 5.000 |
+| Premium | R$ 1.197 | 10.000 |
 
-Número adicional: R$ 287, R$ 497 ou R$ 927 por mês, conforme o plano. Excedente: R$ 49 a cada 1.000 respostas.
+Número adicional: R$ 327, R$ 517 ou R$ 777 por mês, conforme o plano. Excedente: R$ 49 a cada 1.000 respostas.
 
 ## Segurança e LGPD
 
