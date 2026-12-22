@@ -336,11 +336,11 @@ describe('billing: valor do plano e QR Code do Pix', () => {
 
   test('os preços dos planos são os mesmos da página inicial e do README comercial', () => {
     const root = join(__dirname, '..', '..');
-    const landing = readFileSync(join(root, 'manager', 'dist', 'landing', 'index.html'), 'utf8');
+    const home = readFileSync(join(root, 'manager', 'dist', 'docs', 'index.html'), 'utf8');
     const commercial = readFileSync(join(root, 'readmes', 'README-COMERCIAL.md'), 'utf8');
     const brl = (n: number) => 'R$ ' + n.toLocaleString('pt-BR');
     for (const [plan, price] of Object.entries(PLAN_PRICES_BRL)) {
-      assert.ok(landing.includes('<strong>' + brl(price) + '</strong><span>/mês</span>'), `${plan} na página inicial`);
+      assert.ok(home.includes('<td>' + brl(price) + '</td>'), `${plan} na página inicial`);
       assert.ok(commercial.includes('**' + brl(price) + '**'), `${plan} no README comercial`);
     }
   });

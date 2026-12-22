@@ -550,9 +550,11 @@ HTML de `manager/dist`, atualize o hash SHA-256 em `manager/dist/vercel.json` (o
 
 ## 10. Site
 
-- O site é estático em `manager/dist/landing/` e é servido em `/` pela Vercel. Páginas: `/`, `/seguranca`,
-  `/privacidade`, `/termos`, além de `/acesso` (portal), `/status` (status público) e os arquivos para agentes
-  (`llms.txt`, `agents/whatsai.md`, `ard.json`, `security.txt`). `/observability` redireciona (308) para `/status`.
+- A página inicial (`/`) é a própria documentação, `manager/dist/docs/index.html`; `/docs` redireciona (308) para
+  `/`. A landing antiga foi removida. As demais páginas ficam em `manager/dist/landing/` (`/seguranca`,
+  `/privacidade`, `/termos`, `/novidades`, `/marca`), além de `/acesso` (portal), `/status` (status público) e os
+  arquivos para agentes (`llms.txt`, `agents/whatsai.md`, `ard.json`, `security.txt`). `/observability` redireciona
+  (308) para `/status`.
 - Os valores-núcleo do site precisam ser iguais aos de `llms.txt`, `agents/whatsai.md`, `readmes/RESUMO.md`,
   `readmes/README-COMERCIAL.md` e à seção 6 do manual.
 - **Segurança:** em `/seguranca` só entra o que está implementado e pode ser conferido. Nunca exiba selos que o

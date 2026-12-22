@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  WhatsAI: documentação pública (servida em "/docs" e "/docs/" pelo manager/dist/vercel.json).
+  WhatsAI: página inicial e documentação pública (servida em "/" pelo manager/dist/vercel.json; "/docs" redireciona).
+  CONTATO: o número do WhatsApp fica numa constante só, CONTACT_WHATSAPP, em /assets/landing.js (botões data-wa-cta).
   Página estática, escrita à mão, sem framework e sem dependência externa. O layout é inspirado no padrão
   de documentação do Render (topo com marca e busca, navegação à esquerda, conteúdo largo e índice à direita),
   sem copiar marca, textos, CSS ou assets. Conteúdo baseado em README-WHATSAI.md e README.md.
@@ -12,23 +13,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f5f5f5" data-theme-color />
-    <title>Documentação · WhatsAI</title>
+    <title>WhatsAI · Atendimento com IA no WhatsApp para a sua empresa</title>
     <meta
       name="description"
-      content="Documentação pública do WhatsAI: primeiros passos, conexão do WhatsApp (Baileys ou Cloud API), atendente de IA, Leads, Agenda, Processos, segurança, planos e operação."
+      content="O WhatsAI responde seus clientes no WhatsApp 24 horas por dia com as informações do seu negócio, entende áudio, foto e PDF e pausa sozinho quando a sua equipe assume a conversa."
     />
-    <link rel="canonical" href="https://whatsaibr.vercel.app/docs/" />
+    <link rel="canonical" href="https://whatsaibr.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=3" />
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=3" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="WhatsAI" />
-    <meta property="og:url" content="https://whatsaibr.vercel.app/docs/" />
-    <meta property="og:title" content="Documentação · WhatsAI" />
+    <meta property="og:url" content="https://whatsaibr.vercel.app/" />
+    <meta property="og:title" content="WhatsAI · Atendimento com IA no WhatsApp" />
     <meta
       property="og:description"
-      content="Guia público do atendimento com IA no WhatsApp: conexão, IA, Leads, Agenda, Processos, segurança, planos e operação."
+      content="IA que responde 24 h com as informações do seu negócio e pausa sozinha quando a sua equipe assume. Para lojas, clínicas, imobiliárias, escritórios e serviços."
     />
     <meta property="og:image" content="https://whatsaibr.vercel.app/assets/images/og-whatsai-2026-11.png" />
     <meta property="og:image:width" content="1200" />
@@ -36,13 +37,13 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:secure_url" content="https://whatsaibr.vercel.app/assets/images/og-whatsai-2026-11.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Documentação · WhatsAI" />
+    <meta name="twitter:title" content="WhatsAI · Atendimento com IA no WhatsApp" />
     <meta
       name="twitter:description"
-      content="Guia público do atendimento com IA no WhatsApp: conexão, IA, Leads, Agenda, Processos, segurança, planos e operação."
+      content="IA que responde 24 h com as informações do seu negócio e pausa sozinha quando a sua equipe assume. Para lojas, clínicas, imobiliárias, escritórios e serviços."
     />
     <meta name="twitter:image" content="https://whatsaibr.vercel.app/assets/images/og-whatsai-2026-11.png" />
-    <meta name="twitter:image:alt" content="Documentação do WhatsAI: atendimento com IA no WhatsApp." />
+    <meta name="twitter:image:alt" content="WhatsAI: atendimento com IA no WhatsApp. Seu WhatsApp responde em segundos; sua equipe assume quando quiser." />
 
     <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2?v=1" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/geist.css?v=3" />
@@ -50,9 +51,39 @@
     <link rel="stylesheet" href="/docs/docs.css?v=11" />
     <!-- Tema salvo é aplicado antes da primeira pintura; o restante do comportamento espera o DOM. -->
     <script src="/docs/docs.js?v=7"></script>
+    <script src="/assets/landing.js?v=10" defer></script>
     <script src="/assets/table-scroll.js?v=1" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://whatsaibr.vercel.app/#org",
+            "name": "WhatsAI",
+            "url": "https://whatsaibr.vercel.app/",
+            "logo": "https://whatsaibr.vercel.app/assets/images/icon-512.png"
+          },
+          {
+            "@type": "Product",
+            "name": "WhatsAI",
+            "description": "Atendimento com inteligencia artificial no WhatsApp para pequenas e medias empresas, com pausa humana automatica, leitura de audio, foto e PDF e IA propria para cada numero.",
+            "brand": { "@id": "https://whatsaibr.vercel.app/#org" },
+            "image": "https://whatsaibr.vercel.app/assets/images/og-whatsai-2026-11.png",
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "BRL",
+              "lowPrice": "437",
+              "highPrice": "1427",
+              "offerCount": "3",
+              "url": "https://whatsaibr.vercel.app/#planos"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
-  <body>
+  <body data-wa-origin="site">
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
     <!-- ícones de linha (traço 1.5, cantos arredondados), desenhados à mão -->
@@ -93,8 +124,6 @@
       <div class="topbar-in">
         <div class="topbar-brand">
           <a class="brand" href="/" aria-label="WhatsAI, página inicial">WhatsAI</a>
-          <span class="brand-sep" aria-hidden="true">/</span>
-          <span class="brand-doc">Documentação</span>
         </div>
 
         <div class="search" data-search-root>
@@ -127,7 +156,8 @@
 
         <div class="top-actions">
           <nav class="top-links" aria-label="Links do projeto">
-            <a href="/">Site</a>
+            <a href="#planos">Planos</a>
+            <a href="/novidades">Novidades</a>
           </nav>
           <a class="top-cta" href="/manager/login">Painel</a>
           <div class="theme" data-theme>
@@ -215,23 +245,27 @@
 
       <main class="content" id="conteudo" tabindex="-1">
         <div class="hero">
-          <h1 id="doc-title">Tudo para operar o WhatsAI</h1>
-          <p class="hero-lead">Atendimento com IA no WhatsApp, do primeiro contato à operação.</p>
-          <div class="hero-actions btn-group">
-            <a class="btn btn-primary" href="#primeiros-passos">
-              <span class="btn-label-full">Começar pelos primeiros passos</span>
-              <span class="btn-label-short">Primeiros passos</span>
+          <h1 id="doc-title">Seu WhatsApp responde em segundos. Sua equipe assume quando quiser.</h1>
+          <p class="hero-lead">
+            O WhatsAI é o atendimento com IA no WhatsApp para qualquer empresa. Ele responde com as informações do seu
+            negócio, entende áudio, foto e PDF e pausa quando alguém da equipe entra na conversa.
+          </p>
+          <div class="hero-actions btn-group" id="contato">
+            <a class="btn btn-primary" href="#contato" data-wa-cta data-wa-msg="Olá! Vi o site do WhatsAI e quero agendar uma demonstração.">
+              <span class="btn-label-full">Falar no WhatsApp</span>
+              <span class="btn-label-short">WhatsApp</span>
             </a>
-            <a class="btn btn-quiet" href="#perguntas-frequentes">
-              <span class="btn-label-full">Tirar uma dúvida</span>
-              <span class="btn-label-short">Tirar dúvida</span>
+            <a class="btn btn-quiet" href="#planos">
+              <span class="btn-label-full">Ver planos e preços</span>
+              <span class="btn-label-short">Ver planos</span>
             </a>
           </div>
-          <p class="hero-meta">
+          <p class="hero-meta" id="segmentos">
             <span class="status-dot" aria-hidden="true"></span>
-            Baseada no manual operacional de 11/11/2026. WhatsApp Web (Baileys) ou Cloud API oficial da Meta.
+            A partir de R$ 437 por mês, sem fidelidade. Para lojas, clínicas, imobiliárias, escritórios, escolas e prestadores de serviço.
           </p>
 
+          <span id="produto"></span><span id="recursos"></span>
           <div class="entry-grid">
             <a class="entry-card" href="#primeiros-passos">
               <span class="entry-ico" aria-hidden="true"><svg class="ico"><use href="#i-book" /></svg></span>
@@ -260,7 +294,7 @@
             <a class="entry-card" href="#processos">
               <span class="entry-ico" aria-hidden="true"><svg class="ico"><use href="#i-scale" /></svg></span>
               <span class="entry-title">Processos</span>
-              <span class="entry-text">Andamentos do DataJud e publicações do DJEN por OAB, com avisos à equipe.</span>
+              <span class="entry-text">Para escritórios de advocacia: andamentos do DataJud e publicações do DJEN por OAB.</span>
               <span class="entry-go">Ler seção <svg class="ico" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
             </a>
             <a class="entry-card" href="#equipe-seguranca">
@@ -281,9 +315,7 @@
           </p>
           <p>
             Por cima da conexão com o WhatsApp vêm o painel, a operação, as integrações e a documentação do WhatsAI.
-            O foco é escritório de advocacia: a IA recebe o
-            primeiro contato, entende o assunto com cuidado, faz a triagem, organiza o atendimento e passa para a
-            equipe quando o caso pede uma pessoa.
+            Serve para qualquer negócio que atende pelo WhatsApp: a IA recebe o primeiro contato, entende o assunto, organiza o atendimento e passa para a equipe quando o caso pede uma pessoa. Para escritórios de advocacia há um perfil ético próprio e o acompanhamento de processos.
           </p>
 
           <h3 id="visao-pecas">Como as peças se conectam</h3>
@@ -332,6 +364,7 @@
             </div>
           </div>
 
+          <span id="canais"></span>
           <h3 id="visao-canais">Canais e planos</h3>
           <div class="table-wrap">
             <table>
@@ -341,7 +374,7 @@
               <tbody>
                 <tr>
                   <td>WhatsApp Web (Baileys)</td>
-                  <td>QR code lido pelo celular do escritório</td>
+                  <td>QR code lido pelo celular da empresa</td>
                   <td>Essencial e Profissional</td>
                   <td>Não é oficial: o número pode ser bloqueado, principalmente com disparos em massa</td>
                 </tr>
@@ -372,6 +405,7 @@
         </section>
 
         <section class="doc-section" id="primeiros-passos" aria-labelledby="primeiros-passos-h" data-section data-title="Primeiros passos">
+          <span id="como-funciona"></span>
           <h2 id="primeiros-passos-h">Primeiros passos <a class="anchor" href="#primeiros-passos" aria-label="Link para a seção Primeiros passos">#</a></h2>
           <p class="section-lead">
             O onboarding tem uma ordem. Antes de criar a instância, reúna os dados do cliente e o prompt do atendimento.
@@ -420,7 +454,7 @@
               <span class="step-n" aria-hidden="true">5</span>
               <div>
                 <h4>Ligue os módulos opcionais</h4>
-                <p>Leads, Agenda e Processos entram conforme o plano e a necessidade do escritório. A Agenda e os Processos vêm desligados por padrão.</p>
+                <p>Leads, Agenda e Processos entram conforme o plano e a necessidade da empresa. A Agenda e os Processos vêm desligados por padrão.</p>
               </div>
             </li>
             <li>
@@ -474,7 +508,7 @@
           <h3 id="conexao-baileys">WhatsApp Web (Baileys)</h3>
           <ol class="steps steps-compact">
             <li><span class="step-n" aria-hidden="true">1</span><div><h4>Crie a instância</h4><p>No painel, em <strong>Nova instância</strong>, o canal padrão é <strong>WhatsApp pelo QR code (Baileys)</strong>.</p></div></li>
-            <li><span class="step-n" aria-hidden="true">2</span><div><h4>Leia o QR code</h4><p>Abra o WhatsApp do escritório, entre em aparelhos conectados e leia o código. A instância fica <code>connecting</code> até a conexão concluir.</p></div></li>
+            <li><span class="step-n" aria-hidden="true">2</span><div><h4>Leia o QR code</h4><p>Abra o WhatsApp da empresa, entre em aparelhos conectados e leia o código. A instância fica <code>connecting</code> até a conexão concluir.</p></div></li>
             <li><span class="step-n" aria-hidden="true">3</span><div><h4>Confira o estado</h4><p><code>GET /instance/connectionState/{instancia}</code> devolve o estado atual; o esperado é <code>open</code>.</p></div></li>
           </ol>
           <p>
@@ -487,8 +521,7 @@
             <svg class="callout-ico" aria-hidden="true"><use href="#i-alert" /></svg>
             <div>
               <p><strong>WhatsApp Web não é oficial.</strong> O número pode ser bloqueado, principalmente com disparos em
-              massa. O aviso de risco deve estar por escrito nos termos; a API oficial é a alternativa. O escritório em
-              produção usa Baileys, e a pausa humana está validada nesse canal.</p>
+              massa. O aviso de risco deve estar por escrito nos termos; a API oficial é a alternativa.</p>
             </div>
           </div>
 
@@ -555,7 +588,7 @@ curl -X POST "$SERVER_URL/instance/create" \
         <section class="doc-section" id="atendente-ia" aria-labelledby="atendente-ia-h" data-section data-title="Atendente de IA">
           <h2 id="atendente-ia-h">Atendente de IA <a class="anchor" href="#atendente-ia" aria-label="Link para a seção Atendente de IA">#</a></h2>
           <p class="section-lead">
-            Cada instância tem o seu bot OpenAI, com as instruções do escritório como mensagem de sistema. O bot usa
+            Cada instância tem o seu bot OpenAI, com as instruções da empresa como mensagem de sistema. O bot usa
             Chat Completions e a chave da própria instância.
           </p>
 
@@ -739,7 +772,7 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
 
           <h3 id="leads-lgpd">LGPD e ética</h3>
           <ul class="doc-list">
-            <li>Base legal: legítimo interesse em organizar o atendimento que o próprio titular iniciou e procedimentos preliminares a contrato. O escritório é o controlador; o WhatsAI é o operador.</li>
+            <li>Base legal: legítimo interesse em organizar o atendimento que o próprio titular iniciou e procedimentos preliminares a contrato. A empresa é o controlador; o WhatsAI é o operador.</li>
             <li>A ficha guarda só o necessário para a triagem. A parte contrária serve para a verificação de conflito de interesses que o advogado deve fazer.</li>
             <li>As mensagens saem pelo prazo de Retenção (LGPD); as fichas de Leads ficam e devem ser excluídas conforme o termo de tratamento de dados.</li>
             <li>Apresente o recurso como <strong>organizar os atendimentos e a triagem</strong>; a IA não oferece serviços a terceiros nem incentiva ninguém a processar.</li>
@@ -757,7 +790,7 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
           <h2 id="agenda-h">Agenda <a class="anchor" href="#agenda" aria-label="Link para a seção Agenda">#</a></h2>
           <p class="section-lead">
             Agenda própria do WhatsAI, por instância. A IA consulta horários e agenda pelo WhatsApp, a equipe opera pelo
-            painel e o escritório pode assinar um calendário somente leitura ou conectar o próprio Google Agenda.
+            painel e a empresa pode assinar um calendário somente leitura ou conectar o próprio Google Agenda.
             Vem <strong>desligada por padrão</strong>.
           </p>
 
@@ -785,7 +818,7 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
             <li>No painel: semana e lista, novo agendamento, status, remarcação, cancelamento, observações internas e <strong>Abrir conversa</strong>.</li>
             <li>Configurações: fuso, intervalo entre horários, pausa entre atendimentos, antecedência mínima, dias à frente, disponibilidade por dia, datas bloqueadas, tipos de atendimento, lembretes, permissões da IA e números da equipe.</li>
             <li><strong>Calendário (ICS):</strong> link somente leitura, 30 dias para trás e 180 para frente. Mostra tipo, nome curto, telefone, modo e local, nunca as observações internas. Quem tiver o link vê esses dados: trate como senha, e gerar um link novo invalida o anterior.</li>
-            <li><strong>Google Agenda:</strong> o botão <strong>Conectar Google Agenda</strong> autoriza a conta do escritório. Os agendamentos do WhatsAI viram eventos no Google; os eventos ocupados do Google bloqueiam horários. Se o Google falhar, a agenda continua funcionando e o botão mostra o erro.</li>
+            <li><strong>Google Agenda:</strong> o botão <strong>Conectar Google Agenda</strong> autoriza a conta da empresa. Os agendamentos do WhatsAI viram eventos no Google; os eventos ocupados do Google bloqueiam horários. Se o Google falhar, a agenda continua funcionando e o botão mostra o erro.</li>
             <li>O refresh token do Google é cifrado (AES-256-GCM) e a política de privacidade pública está em <a href="/privacidade">/privacidade</a>.</li>
           </ul>
 
@@ -856,7 +889,7 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
         <section class="doc-section" id="equipe-seguranca" aria-labelledby="equipe-seguranca-h" data-section data-title="Equipe e segurança">
           <h2 id="equipe-seguranca-h">Equipe e segurança <a class="anchor" href="#equipe-seguranca" aria-label="Link para a seção Equipe e segurança">#</a></h2>
           <p class="section-lead">
-            O acesso é separado por papel: o operador com a chave global, a equipe do escritório pelo WhatsApp e o
+            O acesso é separado por papel: o operador com a chave global, a equipe da empresa pelo WhatsApp e o
             cliente com um código próprio limitado aos módulos marcados.
           </p>
 
@@ -866,7 +899,7 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
               <thead><tr><th>Papel</th><th>Como entra</th><th>O que pode</th></tr></thead>
               <tbody>
                 <tr><td>Operador</td><td>Painel, com a chave global</td><td>Tudo: instâncias, bot, credenciais, integrações, plano, retenção e páginas globais.</td></tr>
-                <tr><td>Equipe do escritório</td><td>WhatsApp</td><td>Responder contatos; ao responder, a IA pausa naquele contato.</td></tr>
+                <tr><td>Equipe da empresa</td><td>WhatsApp</td><td>Responder contatos; ao responder, a IA pausa naquele contato.</td></tr>
                 <tr><td>Cliente</td><td>Código <code>wac_...</code> em <a href="/acesso">/acesso</a></td><td>Só a instância dele e só os módulos marcados pelo operador. Nunca recebe a chave global nem o token da instância.</td></tr>
               </tbody>
             </table>
@@ -905,7 +938,7 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
             <li>Limite de chaves erradas por IP: 40 falhas em 10 minutos bloqueiam o IP por 15 minutos com resposta 429; a chave global continua entrando.</li>
             <li>Códigos de acesso do cliente são guardados só como hash SHA-256 e as regras de módulo são conferidas no servidor em cada requisição.</li>
             <li>Chaves OpenAI, tokens e segredos aparecem sempre mascarados no painel e no MCP.</li>
-            <li>O log de inicialização não mostra mais a URL do banco; se logs antigos expuseram a senha, troque a senha no Neon.</li>
+            <li>O log de inicialização não mostra mais a URL do banco.</li>
           </ul>
 
           <h3 id="seguranca-equipe">Equipe</h3>
@@ -930,6 +963,7 @@ Conversa: https://wa.me/55DDDNUMERO</code></pre>
         </section>
 
         <section class="doc-section" id="planos-limites" aria-labelledby="planos-limites-h" data-section data-title="Planos e limites">
+          <span id="planos"></span>
           <h2 id="planos-limites-h">Planos e limites <a class="anchor" href="#planos-limites" aria-label="Link para a seção Planos e limites">#</a></h2>
           <p class="section-lead">
             Mensalidade mês a mês, sem fidelidade, com 1 número por plano. Cada número adicional é outra instância, com
@@ -1124,12 +1158,13 @@ npm run dev:server</code></pre>
         </section>
 
         <section class="doc-section" id="perguntas-frequentes" aria-labelledby="perguntas-frequentes-h" data-section data-title="Perguntas frequentes">
+          <span id="duvidas"></span>
           <h2 id="perguntas-frequentes-h">Perguntas frequentes <a class="anchor" href="#perguntas-frequentes" aria-label="Link para a seção Perguntas frequentes">#</a></h2>
           <p class="section-lead">Respostas curtas para as dúvidas mais comuns de quem opera e de quem contrata o WhatsAI.</p>
 
           <div class="faq-list">
             <details class="faq">
-              <summary>A IA substitui a equipe do escritório?</summary>
+              <summary>A IA substitui a minha equipe?</summary>
               <div class="faq-body">
                 <p>Não. A IA recebe o primeiro contato, faz a triagem e organiza o atendimento; a equipe assume quando quiser. Quando alguém da equipe responde pelo WhatsApp, a IA pausa naquele contato e volta depois do tempo combinado (ou só manualmente, se <code>humanResumeMinutes</code> for 0).</p>
               </div>
@@ -1205,7 +1240,7 @@ npm run dev:server</code></pre>
           <div class="callout callout-note">
             <svg class="callout-ico" aria-hidden="true"><use href="#i-info" /></svg>
             <div>
-              <p><strong>Não encontrou?</strong> Use a busca no topo ou a navegação ao lado. Para falar com a equipe, use o contato no <a href="/">site</a>.</p>
+              <p><strong>Não encontrou?</strong> Use a busca no topo ou a navegação ao lado. <a href="#contato" data-wa-cta data-wa-msg="Olá! Vi o site do WhatsAI e quero tirar algumas dúvidas.">Fale com a equipe no WhatsApp</a>.</p>
             </div>
           </div>
         </section>
@@ -1244,9 +1279,7 @@ npm run dev:server</code></pre>
         <nav class="foot-col" aria-labelledby="foot-produto">
           <p class="foot-h" id="foot-produto">Produto</p>
           <ul>
-            <li><a href="/">Página inicial</a></li>
-            <li><a href="/#planos">Planos</a></li>
-            <li><a href="/docs">Documentação</a></li>
+            <li><a href="#planos">Planos</a></li>
             <li><a href="/novidades">Novidades</a></li>
             <li><a href="/status">Status</a></li>
           </ul>
@@ -1263,7 +1296,7 @@ npm run dev:server</code></pre>
         <nav class="foot-col" aria-labelledby="foot-projeto">
           <p class="foot-h" id="foot-projeto">Atalhos</p>
           <ul>
-            <li><a href="/">Site</a></li>
+            <li><a href="/marca">Marca</a></li>
             <li><a href="/manager/login">Painel</a></li>
             <li><a href="/.well-known/security.txt">security.txt</a></li>
           </ul>

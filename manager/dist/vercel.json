@@ -57,7 +57,7 @@
     },
     {
       "src": "^/$",
-      "dest": "/landing/index.html"
+      "dest": "/docs/index.html"
     },
     {
       "src": "^/advocacia/?$",
@@ -106,7 +106,10 @@
     },
     {
       "src": "^/docs/?$",
-      "dest": "/docs/index.html"
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
     },
     {
       "src": "^/docs/(.+)$",

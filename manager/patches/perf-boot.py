@@ -43,7 +43,6 @@ GEIST_VERSION = '3'
 GEIST_PAGES = (
     '404.html',
     'acesso/index.html',
-    'landing/index.html',
     'landing/novidades.html',
     'landing/seguranca.html',
     'landing/privacidade.html',
