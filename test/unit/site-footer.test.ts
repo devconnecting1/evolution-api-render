@@ -39,6 +39,11 @@ describe('public site: a single footer', () => {
     });
   }
 
+  test('the client area header style does not reach the footer', () => {
+    // A bare .brand rule would also style the name in the footer (it centred it).
+    assert.doesNotMatch(read('assets/acesso.css'), /^\.brand\b/m);
+  });
+
   test('the client area script still finds its panel link', () => {
     assert.match(read('acesso/index.html'), /<a href="\/manager\/login" id="admin">/);
   });
